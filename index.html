@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal ITPS - Sergipe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script> new window.VLibras.Widget('https://vlibras.gov.br/app'); </script>
+
+    <header>
+        <div class="logo-container">
+            <img src="images/Itps.png" alt="Instituto Tecnológico e de Pesquisas do Estado de Sergipe">
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <aside class="sidebar">
+            <div class="notepad-header">
+                <h3>Bloco de Notas Oficial</h3>
+            </div>
+            <div class="notepad-content">
+                
+                <div class="sidebar-section">
+                    <h4>🎂 Aniversariantes do Mês</h4>
+                    <ul id="birthdays-list">
+                        <li><i>Carregando planilha...</i></li>
+                    </ul>
+                </div>
+
+                <hr class="divider">
+
+                <div class="sidebar-section">
+                    <h4>📢 Notícias Inmetro</h4>
+                    <ul id="inmetro-news">
+                        <li><i>Carregando feed...</i></li>
+                    </ul>
+                </div>
+
+            </div>
+        </aside>
+
+        <main class="content-area">
+            
+            <div class="carousel-container" id="news-carousel">
+                <div class="loading-msg">Carregando notícias...</div>
+                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+                <div class="dots-container" id="dots-container"></div>
+            </div>
+
+            <div class="quick-access-grid">
+                <a href="http://expresso.se.gov.br/" target="_blank" class="btn-card">
+                    <img src="images/Expresso.png" alt="Expresso">
+                </a>
+                <a href="https://igesp.sefaz.se.gov.br/sfi_com_sca/PRMontarMenuAcesso" target="_blank" class="btn-card">
+                    <img src="images/i-gesp.png" alt="i-gesp">
+                </a>
+                <a href="http://edoc.se.gov.br/" target="_blank" class="btn-card">
+                    <img src="images/E-doc Sergipe.png" alt="e-doc">
+                </a>
+                <a href="https://iose.se.gov.br/diario-oficial" target="_blank" class="btn-card">
+                    <img src="images/Diario oficial.png" alt="Diário Oficial">
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
