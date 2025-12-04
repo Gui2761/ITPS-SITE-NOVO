@@ -1,20 +1,14 @@
-/* SCRIPT.JS - Versão Final para TI */
-
-// 1. LINK DA PLANILHA (CSV)
 const PLANILHA_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT91pWPUzJiJmnNplm509vOZzHqf7kCq6SYc9z6zjLNSdZxJp0e308vFSkwAXwUVI30YUfLPzHl8GCu/pub?output=csv";
 
-// 2. URLs DE API
 const INMETRO_RSS_URL = "https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/RSS";
 const RSS_API = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(INMETRO_RSS_URL);
 const ITPS_API_URL = "https://itps.se.gov.br/wp-json/wp/v2/posts?per_page=3&_embed";
 const PROXY_URL = "https://corsproxy.io/?" + encodeURIComponent(ITPS_API_URL);
 const PROXY_BASE = "https://corsproxy.io/?";
 
-// --- INICIALIZAÇÃO ---
 carregarBlocoDeNotas();
 carregarCarrosselPrincipal();
 
-// Atualiza a cada 30 segundos
 setInterval(() => { carregarAniversariantesExcel(); }, 30000);
 
 async function carregarBlocoDeNotas() {
@@ -22,13 +16,11 @@ async function carregarBlocoDeNotas() {
     await carregarNoticiasInmetro();
 }
 
-// --- A. ANIVERSARIANTES ---
 async function carregarAniversariantesExcel() {
     const listaElem = document.getElementById('birthdays-list');
     if(!listaElem) return;
 
     try {
-        // Cache Buster
         const urlSemCache = PLANILHA_URL + "&t=" + new Date().getTime();
         const response = await fetch(urlSemCache);
         const textoCSV = await response.text();
@@ -81,7 +73,7 @@ async function carregarAniversariantesExcel() {
         listaElem.innerHTML = htmlFinal;
 
     } catch (error) {
-        // Silencioso
+       
     }
 }
 
@@ -94,7 +86,7 @@ function buscarNumeroMes(valor) {
     return index + 1;
 }
 
-// --- B. NOTÍCIAS INMETRO ---
+
 async function carregarNoticiasInmetro() {
     const newsElem = document.getElementById('inmetro-news');
     if(!newsElem) return;
@@ -129,7 +121,7 @@ async function carregarNoticiasInmetro() {
         newsElem.innerHTML = htmlNews;
 
     } catch (error) {
-        // Backup
+       
         newsElem.innerHTML = `
             <li><a href="https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/inmetro-reforca-atuacao-do-brasil-em-forum-global-que-define-normas-de-seguranca-alimentar" target="_blank">Inmetro reforça atuação do Brasil em fórum global [Backup]</a></li>
             <li><a href="https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/inmetro-inaugura-delegacia-cibernetica-em-sao-paulo-para-reforcar-fiscalizacao-do-comercio-on-line" target="_blank">Inmetro inaugura Delegacia Cibernética em SP [Backup]</a></li>
@@ -138,7 +130,7 @@ async function carregarNoticiasInmetro() {
     }
 }
 
-// --- C. CARROSSEL ITPS ---
+
 async function carregarCarrosselPrincipal() {
     const carouselContainer = document.getElementById('news-carousel');
     const dotsContainer = document.getElementById('dots-container');
@@ -146,7 +138,7 @@ async function carregarCarrosselPrincipal() {
 
     if(loadingMsg) loadingMsg.innerText = "Atualizando...";
 
-    // Tenta Proxy
+  
     try {
         const response = await fetch(PROXY_URL);
         if (response.ok) {
@@ -157,7 +149,7 @@ async function carregarCarrosselPrincipal() {
         }
     } catch (e) {}
 
-    // Tenta Direto (Servidor Oficial)
+   
     try {
         const response = await fetch(ITPS_API_URL);
         if (response.ok) {
@@ -168,7 +160,7 @@ async function carregarCarrosselPrincipal() {
         }
     } catch (e) {}
 
-    // Modo Offline
+   
     if(loadingMsg) loadingMsg.remove();
     usarDadosDeSimulacao(carouselContainer, dotsContainer);
 }
@@ -177,13 +169,13 @@ function montarCarrossel(listaNoticias, container, dotsContainer) {
     container.querySelectorAll('.carousel-slide').forEach(e => e.remove());
     dotsContainer.innerHTML = "";
     listaNoticias.forEach((noticia, index) => {
-        // Usa a logo quadrada (Itpss.png) como padrão se não tiver foto
+       
         let imagemUrl = 'images/Itpss.png'; 
         if (noticia._embedded && noticia._embedded['wp:featuredmedia']) {
             imagemUrl = noticia._embedded['wp:featuredmedia'][0].source_url;
         }
         
-        // Se a imagem falhar, usa a logo quadrada
+        
         const imgTag = `<img src="${imagemUrl}" alt="Notícia" onerror="this.onerror=null;this.src='images/Itpss.png';">`;
 
         const slideDiv = document.createElement('div');
