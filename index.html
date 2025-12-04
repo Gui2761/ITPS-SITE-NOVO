@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal ITPS - Sergipe</title>
+    <title>Intranet ITPS - Área do Colaborador</title>
     
     <link rel="icon" type="image/png" href="images/Itpss.png">
     <link rel="shortcut icon" type="image/png" href="images/Itpss.png">
@@ -23,7 +23,7 @@
 
     <header>
         <div class="logo-container">
-            <img src="images/Itps.png" alt="Instituto Tecnológico e de Pesquisas do Estado de Sergipe">
+            <img src="images/Itps.png" alt="Intranet ITPS">
         </div>
     </header>
 
@@ -31,14 +31,14 @@
         
         <aside class="sidebar">
             <div class="notepad-header">
-                <h3>Bloco de Notas Oficial</h3>
+                <h3>Mural do Colaborador</h3>
             </div>
             <div class="notepad-content">
                 
                 <div class="sidebar-section">
                     <h4>🎂 Aniversariantes do Mês</h4>
                     <ul id="birthdays-list">
-                        <li><i>Carregando planilha...</i></li>
+                        <li><i>Carregando lista...</i></li>
                     </ul>
                 </div>
 
@@ -57,7 +57,7 @@
         <main class="content-area">
             
             <div class="carousel-container" id="news-carousel">
-                <div class="loading-msg">Carregando notícias...</div>
+                <div class="loading-msg">Carregando destaques...</div>
                 <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
                 <a class="next" onclick="plusSlides(1)">&#10095;</a>
                 <div class="dots-container" id="dots-container"></div>
@@ -79,6 +79,27 @@
             </div>
 
         </main>
+    </div>
+
+    <div class="fab-container" onclick="abrirModalTI()">
+        <button class="fab-btn" title="Abrir Chamado TI">
+            🛠️ Chamado TI
+        </button>
+    </div>
+
+    <div id="modal-ti" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fecharModalTI()">&times;</span>
+            <h3>Abertura de Chamado Técnico</h3>
+            
+            <iframe 
+                src="https://docs.google.com/forms/d/e/1FAIpQLSczoORqKbGKVFV8hFqp4wBFGJi5-zkbYWC-ksfyHeFQ0rwIYQ/viewform?embedded=true" 
+                width="100%" 
+                height="500" 
+                frameborder="0" 
+                marginheight="0" 
+                marginwidth="0">Carregando…</iframe>
+        </div>
     </div>
 
     <script src="script.js"></script>

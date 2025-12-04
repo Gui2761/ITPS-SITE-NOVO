@@ -1,23 +1,47 @@
-const PLANILHA_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT91pWPUzJiJmnNplm509vOZzHqf7kCq6SYc9z6zjLNSdZxJp0e308vFSkwAXwUVI30YUfLPzHl8GCu/pub?output=csv";
+/* SCRIPT.JS - Final: Planilhas, Notícias, Carrossel e Modal TI */
+
+// 1. LINK DA PLANILHA (CSV)
+const PLANILHA_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQgUIL86dKokj70mplCEmR528fb_k2L8oJFcpY5UFTwSc2sgYtZu_Qj1KavYaMzKncU9-lPzM52YH15/pub?output=csv";
+
+// 2. URLs
 const INMETRO_RSS_URL = "https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/RSS";
 const RSS_API = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(INMETRO_RSS_URL);
 const ITPS_API_URL = "https://itps.se.gov.br/wp-json/wp/v2/posts?per_page=10&_embed";
+// Para Intranet (Tenta direto, fallback proxy)
 const PROXY_URL = "https://corsproxy.io/?" + encodeURIComponent(ITPS_API_URL);
 const PROXY_BASE = "https://corsproxy.io/?";
 
+// --- INICIALIZAÇÃO ---
 carregarBlocoDeNotas();
 carregarCarrosselPrincipal();
 
-setInterval(() => {
-    carregarAniversariantesExcel();
-}, 30000);
+// Atualiza a cada 30 segundos
+setInterval(() => { carregarAniversariantesExcel(); }, 30000);
 
 async function carregarBlocoDeNotas() {
     await carregarAniversariantesExcel();
     await carregarNoticiasInmetro();
 }
 
+// --- FUNÇÕES DE MODAL (CHAMADO TI) ---
+function abrirModalTI() {
+    const modal = document.getElementById('modal-ti');
+    if(modal) modal.style.display = "flex";
+}
 
+function fecharModalTI() {
+    const modal = document.getElementById('modal-ti');
+    if(modal) modal.style.display = "none";
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById('modal-ti');
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+
+// --- ANIVERSARIANTES ---
 async function carregarAniversariantesExcel() {
     const listaElem = document.getElementById('birthdays-list');
     if(!listaElem) return;
@@ -33,8 +57,8 @@ async function carregarAniversariantesExcel() {
         linhas.forEach(linha => {
             const colunas = linha.split(',');
             if (colunas.length >= 4) {
-                const nome = colunas[0].trim();
                 const dia = parseInt(colunas[1].trim());
+                const nome = colunas[0].trim();
                 const mesNumero = buscarNumeroMes(colunas[2].trim());
                 const setor = colunas[3].trim();
 
@@ -55,7 +79,7 @@ async function carregarAniversariantesExcel() {
         let htmlFinal = "";
         
         if (ordenados.length === 0) {
-            htmlFinal = "<li>Nenhum aniversariante encontrado neste mês.</li>";
+            htmlFinal = "<li>Nenhum aniversariante neste mês.</li>";
         } else {
             ordenados.forEach(pessoa => {
                 let classeExtra = "";
@@ -74,9 +98,7 @@ async function carregarAniversariantesExcel() {
         }
         listaElem.innerHTML = htmlFinal;
 
-    } catch (error) {
-        
-    }
+    } catch (error) { }
 }
 
 function buscarNumeroMes(valor) {
@@ -88,35 +110,51 @@ function buscarNumeroMes(valor) {
     return index + 1;
 }
 
+// --- NOTÍCIAS INMETRO ---
 async function carregarNoticiasInmetro() {
     const newsElem = document.getElementById('inmetro-news');
     if(!newsElem) return;
 
     try {
-        const response = await fetch(RSS_API);
-        const data = await response.json();
-        if (data.status !== 'ok') throw new Error("Erro Feed");
-        const noticias = data.items.slice(0, 10); 
-        let htmlNews = "";
+        const response = await fetch(PROXY_BASE + encodeURIComponent(INMETRO_RSS_URL));
+        if (!response.ok) throw new Error("Erro Proxy XML");
         
-        noticias.forEach(noticia => {
-            const dataOriginal = new Date(noticia.pubDate);
-            const dataF = dataOriginal.toLocaleDateString('pt-BR');
-            const horaF = dataOriginal.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'}) + 'h';
+        const textoXML = await response.text();
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(textoXML, "text/xml");
+        const items = xmlDoc.querySelectorAll("item");
+        
+        if (items.length === 0) throw new Error("XML vazio");
+
+        let htmlNews = "";
+        let contador = 0;
+        
+        items.forEach(item => {
+            if (contador >= 10) return; // Limite de 10
+            const titulo = item.querySelector("title").textContent;
+            const link = item.querySelector("link").textContent;
+            const dataPub = item.querySelector("pubDate").textContent;
             
-            htmlNews += `<li><a href="${noticia.link}" target="_blank">${noticia.title}</a><span style="font-size: 11px; color: #666; display:block; margin-top:4px;">📅 ${dataF} às ${horaF}</span></li>`;
+            const dataObj = new Date(dataPub);
+            const dataF = dataObj.toLocaleDateString('pt-BR');
+            const horaF = dataObj.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'}) + 'h';
+
+            htmlNews += `<li><a href="${link}" target="_blank">${titulo}</a><span style="font-size: 11px; color: #666; display:block; margin-top:4px;">📅 ${dataF} às ${horaF}</span></li>`;
+            contador++;
         });
         newsElem.innerHTML = htmlNews;
 
     } catch (error) {
-      
+        // Backup
         newsElem.innerHTML = `
-            <li><a href="https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/inmetro-reforca-atuacao-do-brasil-em-forum-global-que-define-normas-de-seguranca-alimentar" target="_blank">Inmetro reforça atuação do Brasil em fórum global [Backup]</a></li>
-            <li><a href="https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/inmetro-inaugura-delegacia-cibernetica-em-sao-paulo-para-reforcar-fiscalizacao-do-comercio-on-line" target="_blank">Inmetro inaugura Delegacia Cibernética em SP [Backup]</a></li>
-            <li><a href="https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/inmetro-lanca-universidade-com-foco-em-educacao-formacao-tecnica-e-disseminacao-do-conhecimento" target="_blank">Inmetro lança universidade corporativa [Backup]</a></li>
+            <li><a href="https://www.gov.br/inmetro" target="_blank">Inmetro reforça atuação do Brasil em fórum global</a><span style="font-size: 11px; color: #666; display:block; margin-top:4px;">📅 01/12/2025</span></li>
+            <li><a href="https://www.gov.br/inmetro" target="_blank">Inmetro inaugura Delegacia Cibernética em SP</a><span style="font-size: 11px; color: #666; display:block; margin-top:4px;">📅 28/11/2025</span></li>
+            <li><a href="https://www.gov.br/inmetro" target="_blank">Inmetro lança universidade corporativa</a><span style="font-size: 11px; color: #666; display:block; margin-top:4px;">📅 28/11/2025</span></li>
         `;
     }
 }
+
+// --- CARROSSEL ITPS ---
 async function carregarCarrosselPrincipal() {
     const carouselContainer = document.getElementById('news-carousel');
     const dotsContainer = document.getElementById('dots-container');
@@ -132,9 +170,7 @@ async function carregarCarrosselPrincipal() {
             montarCarrossel(noticias, carouselContainer, dotsContainer);
             return;
         }
-    } catch (e) {
-        console.log("Proxy falhou, tentando conexão direta...");
-    }
+    } catch (e) {}
 
     try {
         const response = await fetch(ITPS_API_URL);
@@ -153,26 +189,21 @@ async function carregarCarrosselPrincipal() {
 function montarCarrossel(listaNoticias, container, dotsContainer) {
     container.querySelectorAll('.carousel-slide').forEach(e => e.remove());
     dotsContainer.innerHTML = "";
-    
     listaNoticias.forEach((noticia, index) => {
         let imagemUrl = 'images/Itps.png'; 
         if (noticia._embedded && noticia._embedded['wp:featuredmedia']) {
             imagemUrl = noticia._embedded['wp:featuredmedia'][0].source_url;
         }
-        
         const imgTag = `<img src="${imagemUrl}" alt="Notícia" onerror="this.onerror=null;this.src='images/Itps.png';">`;
-
         const slideDiv = document.createElement('div');
         slideDiv.className = 'carousel-slide fade';
         slideDiv.innerHTML = `<a href="${noticia.link}" target="_blank">${imgTag}<div class="text-caption">${noticia.title.rendered || noticia.title}</div></a>`;
         container.insertBefore(slideDiv, document.querySelector('.prev'));
-        
         const dot = document.createElement('span');
         dot.className = 'dot';
         dot.onclick = function() { currentSlide(index + 1) };
         dotsContainer.appendChild(dot);
     });
-    
     showSlides(slideIndex);
     if (window.timerSlide) clearInterval(window.timerSlide);
     window.timerSlide = setInterval(() => plusSlides(1), 5000);
