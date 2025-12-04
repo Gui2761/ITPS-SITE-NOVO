@@ -1,14 +1,13 @@
-/* SCRIPT.JS - Versão Final: Leitura Direta de RSS (Mais robusto) */
+/* SCRIPT.JS - Versão Final para TI */
 
-// 1. SEU LINK CSV (Planilha do RH)
+// 1. LINK DA PLANILHA (CSV)
 const PLANILHA_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT91pWPUzJiJmnNplm509vOZzHqf7kCq6SYc9z6zjLNSdZxJp0e308vFSkwAXwUVI30YUfLPzHl8GCu/pub?output=csv";
 
-// 2. URLs (Vamos usar o proxy para tudo agora)
+// 2. URLs DE API
 const INMETRO_RSS_URL = "https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/RSS";
+const RSS_API = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(INMETRO_RSS_URL);
 const ITPS_API_URL = "https://itps.se.gov.br/wp-json/wp/v2/posts?per_page=3&_embed";
-
-// Proxy para evitar bloqueios de segurança do navegador
-// Usamos o 'corsproxy.io' para acessar tanto o ITPS quanto o Inmetro
+const PROXY_URL = "https://corsproxy.io/?" + encodeURIComponent(ITPS_API_URL);
 const PROXY_BASE = "https://corsproxy.io/?";
 
 // --- INICIALIZAÇÃO ---
@@ -16,23 +15,20 @@ carregarBlocoDeNotas();
 carregarCarrosselPrincipal();
 
 // Atualiza a cada 30 segundos
-setInterval(() => {
-    carregarAniversariantesExcel();
-}, 30000);
+setInterval(() => { carregarAniversariantesExcel(); }, 30000);
 
 async function carregarBlocoDeNotas() {
     await carregarAniversariantesExcel();
     await carregarNoticiasInmetro();
 }
 
-// ----------------------------------------------------
-// A. ANIVERSARIANTES (Excel do Google)
-// ----------------------------------------------------
+// --- A. ANIVERSARIANTES ---
 async function carregarAniversariantesExcel() {
     const listaElem = document.getElementById('birthdays-list');
     if(!listaElem) return;
 
     try {
+        // Cache Buster
         const urlSemCache = PLANILHA_URL + "&t=" + new Date().getTime();
         const response = await fetch(urlSemCache);
         const textoCSV = await response.text();
@@ -65,7 +61,7 @@ async function carregarAniversariantesExcel() {
         let htmlFinal = "";
         
         if (ordenados.length === 0) {
-            htmlFinal = "<li>Nenhum aniversariante encontrado neste mês.</li>";
+            htmlFinal = "<li>Nenhum aniversariante neste mês.</li>";
         } else {
             ordenados.forEach(pessoa => {
                 let classeExtra = "";
@@ -98,67 +94,42 @@ function buscarNumeroMes(valor) {
     return index + 1;
 }
 
-// ----------------------------------------------------
-// B. NOTÍCIAS INMETRO (NOVA LÓGICA: Leitura de XML)
-// ----------------------------------------------------
+// --- B. NOTÍCIAS INMETRO ---
 async function carregarNoticiasInmetro() {
     const newsElem = document.getElementById('inmetro-news');
     if(!newsElem) return;
 
     try {
-        // Tenta baixar o RSS Bruto via Proxy
         const response = await fetch(PROXY_BASE + encodeURIComponent(INMETRO_RSS_URL));
+        if (!response.ok) throw new Error("Erro Proxy XML");
         
-        if (!response.ok) throw new Error("Erro ao baixar RSS");
-        
-        // Pega o texto (XML)
         const textoXML = await response.text();
-        
-        // Converte o texto em um documento XML legível pelo JS
         const parser = new DOMParser();
         const xmlDoc = parser.parseFromString(textoXML, "text/xml");
-        
-        // Pega todos os itens <item> do feed
         const items = xmlDoc.querySelectorAll("item");
         
-        // Se não achou itens, erro
-        if (items.length === 0) throw new Error("Feed vazio");
+        if (items.length === 0) throw new Error("XML vazio");
 
         let htmlNews = "";
-        
-        // Loop para pegar as 4 primeiras
-        // Usamos um contador manual para limitar a 4
         let contador = 0;
         
         items.forEach(item => {
             if (contador >= 4) return;
-
             const titulo = item.querySelector("title").textContent;
             const link = item.querySelector("link").textContent;
             const dataPub = item.querySelector("pubDate").textContent;
             
-            // Formata a data
             const dataObj = new Date(dataPub);
             const dataF = dataObj.toLocaleDateString('pt-BR');
             const horaF = dataObj.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'}) + 'h';
 
-            htmlNews += `
-                <li>
-                    <a href="${link}" target="_blank">${titulo}</a>
-                    <span style="font-size: 11px; color: #666; display:block; margin-top:4px;">
-                        📅 ${dataF} às ${horaF}
-                    </span>
-                </li>`;
-            
+            htmlNews += `<li><a href="${link}" target="_blank">${titulo}</a><span style="font-size: 11px; color: #666; display:block; margin-top:4px;">📅 ${dataF} às ${horaF}</span></li>`;
             contador++;
         });
-
         newsElem.innerHTML = htmlNews;
 
     } catch (error) {
-        console.warn("Erro no RSS Inmetro, usando backup.", error);
-        
-        // BACKUP DE SEGURANÇA
+        // Backup
         newsElem.innerHTML = `
             <li><a href="https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/inmetro-reforca-atuacao-do-brasil-em-forum-global-que-define-normas-de-seguranca-alimentar" target="_blank">Inmetro reforça atuação do Brasil em fórum global [Backup]</a></li>
             <li><a href="https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/inmetro-inaugura-delegacia-cibernetica-em-sao-paulo-para-reforcar-fiscalizacao-do-comercio-on-line" target="_blank">Inmetro inaugura Delegacia Cibernética em SP [Backup]</a></li>
@@ -167,9 +138,7 @@ async function carregarNoticiasInmetro() {
     }
 }
 
-// ----------------------------------------------------
-// C. CARROSSEL ITPS (Com Lógica de Segurança)
-// ----------------------------------------------------
+// --- C. CARROSSEL ITPS ---
 async function carregarCarrosselPrincipal() {
     const carouselContainer = document.getElementById('news-carousel');
     const dotsContainer = document.getElementById('dots-container');
@@ -177,20 +146,18 @@ async function carregarCarrosselPrincipal() {
 
     if(loadingMsg) loadingMsg.innerText = "Atualizando...";
 
-    // TENTATIVA 1: PROXY (Para funcionar no seu PC)
+    // Tenta Proxy
     try {
-        const response = await fetch(PROXY_BASE + encodeURIComponent(ITPS_API_URL));
+        const response = await fetch(PROXY_URL);
         if (response.ok) {
             const noticias = await response.json();
             if(loadingMsg) loadingMsg.remove();
             montarCarrossel(noticias, carouselContainer, dotsContainer);
             return;
         }
-    } catch (e) {
-        console.log("Proxy falhou, tentando conexão direta...");
-    }
+    } catch (e) {}
 
-    // TENTATIVA 2: DIRETO (Para servidor oficial)
+    // Tenta Direto (Servidor Oficial)
     try {
         const response = await fetch(ITPS_API_URL);
         if (response.ok) {
@@ -199,11 +166,9 @@ async function carregarCarrosselPrincipal() {
             montarCarrossel(noticias, carouselContainer, dotsContainer);
             return;
         }
-    } catch (e) {
-        console.log("Conexão direta falhou...");
-    }
+    } catch (e) {}
 
-    // TENTATIVA 3: MODO OFFLINE
+    // Modo Offline
     if(loadingMsg) loadingMsg.remove();
     usarDadosDeSimulacao(carouselContainer, dotsContainer);
 }
@@ -212,12 +177,14 @@ function montarCarrossel(listaNoticias, container, dotsContainer) {
     container.querySelectorAll('.carousel-slide').forEach(e => e.remove());
     dotsContainer.innerHTML = "";
     listaNoticias.forEach((noticia, index) => {
-        let imagemUrl = 'images/Itps.png'; 
+        // Usa a logo quadrada (Itpss.png) como padrão se não tiver foto
+        let imagemUrl = 'images/Itpss.png'; 
         if (noticia._embedded && noticia._embedded['wp:featuredmedia']) {
             imagemUrl = noticia._embedded['wp:featuredmedia'][0].source_url;
         }
         
-        const imgTag = `<img src="${imagemUrl}" alt="Notícia" onerror="this.onerror=null;this.src='images/Itps.png';">`;
+        // Se a imagem falhar, usa a logo quadrada
+        const imgTag = `<img src="${imagemUrl}" alt="Notícia" onerror="this.onerror=null;this.src='images/Itpss.png';">`;
 
         const slideDiv = document.createElement('div');
         slideDiv.className = 'carousel-slide fade';
@@ -240,9 +207,9 @@ function usarDadosDeSimulacao(container, dotsContainer) {
     container.appendChild(aviso);
 
     const noticiasFalsas = [
-        { title: "Governo de Sergipe investe em tecnologia no ITPS", link: "#", imagem_manual: "images/Itps.png" },
-        { title: "Fiscalização: Operação especial em postos de combustível", link: "#", imagem_manual: "images/Itps.png" },
-        { title: "Análise da qualidade da água avança em Aracaju", link: "#", imagem_manual: "images/Itps.png" }
+        { title: "Governo de Sergipe investe em tecnologia no ITPS", link: "#", imagem_manual: "images/Itpss.png" },
+        { title: "Fiscalização: Operação especial em postos de combustível", link: "#", imagem_manual: "images/Itpss.png" },
+        { title: "Análise da qualidade da água avança em Aracaju", link: "#", imagem_manual: "images/Itpss.png" }
     ];
     montarCarrossel(noticiasFalsas, container, dotsContainer);
 }
