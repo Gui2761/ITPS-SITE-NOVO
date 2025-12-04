@@ -1,20 +1,22 @@
 const PLANILHA_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT91pWPUzJiJmnNplm509vOZzHqf7kCq6SYc9z6zjLNSdZxJp0e308vFSkwAXwUVI30YUfLPzHl8GCu/pub?output=csv";
-
 const INMETRO_RSS_URL = "https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/RSS";
 const RSS_API = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(INMETRO_RSS_URL);
-const ITPS_API_URL = "https://itps.se.gov.br/wp-json/wp/v2/posts?per_page=3&_embed";
+const ITPS_API_URL = "https://itps.se.gov.br/wp-json/wp/v2/posts?per_page=10&_embed";
 const PROXY_URL = "https://corsproxy.io/?" + encodeURIComponent(ITPS_API_URL);
 const PROXY_BASE = "https://corsproxy.io/?";
 
 carregarBlocoDeNotas();
 carregarCarrosselPrincipal();
 
-setInterval(() => { carregarAniversariantesExcel(); }, 30000);
+setInterval(() => {
+    carregarAniversariantesExcel();
+}, 30000);
 
 async function carregarBlocoDeNotas() {
     await carregarAniversariantesExcel();
     await carregarNoticiasInmetro();
 }
+
 
 async function carregarAniversariantesExcel() {
     const listaElem = document.getElementById('birthdays-list');
@@ -53,7 +55,7 @@ async function carregarAniversariantesExcel() {
         let htmlFinal = "";
         
         if (ordenados.length === 0) {
-            htmlFinal = "<li>Nenhum aniversariante neste mês.</li>";
+            htmlFinal = "<li>Nenhum aniversariante encontrado neste mês.</li>";
         } else {
             ordenados.forEach(pessoa => {
                 let classeExtra = "";
@@ -73,7 +75,7 @@ async function carregarAniversariantesExcel() {
         listaElem.innerHTML = htmlFinal;
 
     } catch (error) {
-       
+        
     }
 }
 
@@ -86,42 +88,28 @@ function buscarNumeroMes(valor) {
     return index + 1;
 }
 
-
 async function carregarNoticiasInmetro() {
     const newsElem = document.getElementById('inmetro-news');
     if(!newsElem) return;
 
     try {
-        const response = await fetch(PROXY_BASE + encodeURIComponent(INMETRO_RSS_URL));
-        if (!response.ok) throw new Error("Erro Proxy XML");
-        
-        const textoXML = await response.text();
-        const parser = new DOMParser();
-        const xmlDoc = parser.parseFromString(textoXML, "text/xml");
-        const items = xmlDoc.querySelectorAll("item");
-        
-        if (items.length === 0) throw new Error("XML vazio");
-
+        const response = await fetch(RSS_API);
+        const data = await response.json();
+        if (data.status !== 'ok') throw new Error("Erro Feed");
+        const noticias = data.items.slice(0, 10); 
         let htmlNews = "";
-        let contador = 0;
         
-        items.forEach(item => {
-            if (contador >= 4) return;
-            const titulo = item.querySelector("title").textContent;
-            const link = item.querySelector("link").textContent;
-            const dataPub = item.querySelector("pubDate").textContent;
+        noticias.forEach(noticia => {
+            const dataOriginal = new Date(noticia.pubDate);
+            const dataF = dataOriginal.toLocaleDateString('pt-BR');
+            const horaF = dataOriginal.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'}) + 'h';
             
-            const dataObj = new Date(dataPub);
-            const dataF = dataObj.toLocaleDateString('pt-BR');
-            const horaF = dataObj.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'}) + 'h';
-
-            htmlNews += `<li><a href="${link}" target="_blank">${titulo}</a><span style="font-size: 11px; color: #666; display:block; margin-top:4px;">📅 ${dataF} às ${horaF}</span></li>`;
-            contador++;
+            htmlNews += `<li><a href="${noticia.link}" target="_blank">${noticia.title}</a><span style="font-size: 11px; color: #666; display:block; margin-top:4px;">📅 ${dataF} às ${horaF}</span></li>`;
         });
         newsElem.innerHTML = htmlNews;
 
     } catch (error) {
-       
+      
         newsElem.innerHTML = `
             <li><a href="https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/inmetro-reforca-atuacao-do-brasil-em-forum-global-que-define-normas-de-seguranca-alimentar" target="_blank">Inmetro reforça atuação do Brasil em fórum global [Backup]</a></li>
             <li><a href="https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/inmetro-inaugura-delegacia-cibernetica-em-sao-paulo-para-reforcar-fiscalizacao-do-comercio-on-line" target="_blank">Inmetro inaugura Delegacia Cibernética em SP [Backup]</a></li>
@@ -129,8 +117,6 @@ async function carregarNoticiasInmetro() {
         `;
     }
 }
-
-
 async function carregarCarrosselPrincipal() {
     const carouselContainer = document.getElementById('news-carousel');
     const dotsContainer = document.getElementById('dots-container');
@@ -138,7 +124,6 @@ async function carregarCarrosselPrincipal() {
 
     if(loadingMsg) loadingMsg.innerText = "Atualizando...";
 
-  
     try {
         const response = await fetch(PROXY_URL);
         if (response.ok) {
@@ -147,9 +132,10 @@ async function carregarCarrosselPrincipal() {
             montarCarrossel(noticias, carouselContainer, dotsContainer);
             return;
         }
-    } catch (e) {}
+    } catch (e) {
+        console.log("Proxy falhou, tentando conexão direta...");
+    }
 
-   
     try {
         const response = await fetch(ITPS_API_URL);
         if (response.ok) {
@@ -160,7 +146,6 @@ async function carregarCarrosselPrincipal() {
         }
     } catch (e) {}
 
-   
     if(loadingMsg) loadingMsg.remove();
     usarDadosDeSimulacao(carouselContainer, dotsContainer);
 }
@@ -168,25 +153,26 @@ async function carregarCarrosselPrincipal() {
 function montarCarrossel(listaNoticias, container, dotsContainer) {
     container.querySelectorAll('.carousel-slide').forEach(e => e.remove());
     dotsContainer.innerHTML = "";
+    
     listaNoticias.forEach((noticia, index) => {
-       
-        let imagemUrl = 'images/Itpss.png'; 
+        let imagemUrl = 'images/Itps.png'; 
         if (noticia._embedded && noticia._embedded['wp:featuredmedia']) {
             imagemUrl = noticia._embedded['wp:featuredmedia'][0].source_url;
         }
         
-        
-        const imgTag = `<img src="${imagemUrl}" alt="Notícia" onerror="this.onerror=null;this.src='images/Itpss.png';">`;
+        const imgTag = `<img src="${imagemUrl}" alt="Notícia" onerror="this.onerror=null;this.src='images/Itps.png';">`;
 
         const slideDiv = document.createElement('div');
         slideDiv.className = 'carousel-slide fade';
         slideDiv.innerHTML = `<a href="${noticia.link}" target="_blank">${imgTag}<div class="text-caption">${noticia.title.rendered || noticia.title}</div></a>`;
         container.insertBefore(slideDiv, document.querySelector('.prev'));
+        
         const dot = document.createElement('span');
         dot.className = 'dot';
         dot.onclick = function() { currentSlide(index + 1) };
         dotsContainer.appendChild(dot);
     });
+    
     showSlides(slideIndex);
     if (window.timerSlide) clearInterval(window.timerSlide);
     window.timerSlide = setInterval(() => plusSlides(1), 5000);
@@ -199,9 +185,9 @@ function usarDadosDeSimulacao(container, dotsContainer) {
     container.appendChild(aviso);
 
     const noticiasFalsas = [
-        { title: "Governo de Sergipe investe em tecnologia no ITPS", link: "#", imagem_manual: "images/Itpss.png" },
-        { title: "Fiscalização: Operação especial em postos de combustível", link: "#", imagem_manual: "images/Itpss.png" },
-        { title: "Análise da qualidade da água avança em Aracaju", link: "#", imagem_manual: "images/Itpss.png" }
+        { title: "Governo de Sergipe investe em tecnologia no ITPS", link: "#", imagem_manual: "images/Itps.png" },
+        { title: "Fiscalização: Operação especial em postos de combustível", link: "#", imagem_manual: "images/Itps.png" },
+        { title: "Análise da qualidade da água avança em Aracaju", link: "#", imagem_manual: "images/Itps.png" }
     ];
     montarCarrossel(noticiasFalsas, container, dotsContainer);
 }
