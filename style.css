@@ -1,4 +1,4 @@
-/* ARQUIVO: style.css - VERSÃO FINAL COM DESTAQUES VISUAIS */
+/* ARQUIVO: style.css - Design Final com Botões Destacados */
 
 /* --- 1. Reset e Variáveis --- */
 * {
@@ -11,10 +11,11 @@
 :root {
     --bg-body: #fff;
     --text-color: #333;
-    --header-bg: #013e97; /* Azul Oficial */
+    --header-bg: #013e97; /* Azul Oficial ITPS */
     --card-bg: #fff;
     --border-color: #ccc;
     --sidebar-header: #f4f4f4;
+    --highlight-bg: #fff9c4;
     --link-hover: #009639;
     --caption-bg: rgba(0, 32, 96, 0.9);
 }
@@ -22,15 +23,15 @@
 body {
     background-color: var(--bg-body);
     background-image: linear-gradient(135deg, 
-        transparent 70%, 
-        #00285f 70%, #00285f 80%, 
-        #009639 80%, #009639 90%, 
-        #ffcc00 90%);
+        transparent 75%, 
+        #00285f 75%, #00285f 83%, 
+        #009639 83%, #009639 91%, 
+        #ffcc00 91%);
+        
     background-attachment: fixed;
     min-height: 100vh;
     font-size: 16px;
 }
-
 /* --- 2. CABEÇALHO --- */
 header {
     background-color: var(--header-bg);
@@ -42,7 +43,6 @@ header {
     overflow: hidden; 
 }
 
-/* Faixa Tricolor no Rodapé */
 header::after {
     content: "";
     position: absolute;
@@ -94,6 +94,7 @@ header::after {
     min-width: 250px;
     height: fit-content;
     box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+    border-radius: 5px; /* Leve arredondamento */
 }
 
 .notepad-header {
@@ -101,6 +102,7 @@ header::after {
     padding: 15px;
     border-bottom: 1px solid var(--border-color);
     text-align: center;
+    border-radius: 5px 5px 0 0;
 }
 
 .notepad-header h3 {
@@ -137,9 +139,7 @@ header::after {
 .sidebar-section a { text-decoration: none; color: #333; }
 .sidebar-section a:hover { color: var(--link-hover); text-decoration: underline; }
 
-/* --- NOVO: ESTILOS DE ANIVERSÁRIO --- */
-
-/* 1. Aniversariante de HOJE (Verde Pulsante) */
+/* Destaques Aniversário */
 .birthday-today {
     background-color: #e8f5e9;
     border-left: 5px solid #2e7d32;
@@ -152,14 +152,8 @@ header::after {
     animation: pulse-green 2s infinite;
 }
 
-.birthday-today::after {
-    content: " 🎉 (É Hoje!)";
-    color: #d81b60;
-    font-weight: bold;
-    font-size: 11px;
-}
+.birthday-today::after { content: " 🎉 (É Hoje!)"; color: #d81b60; font-weight: bold; font-size: 11px; }
 
-/* 2. Próximo Aniversariante (Amarelo) */
 .birthday-next {
     background-color: #fffde7;
     border-left: 5px solid #ffab00;
@@ -169,22 +163,14 @@ header::after {
     list-style: none;
 }
 
-.birthday-next::after {
-    content: " (Próximo)";
-    color: #ff6d00;
-    font-size: 10px;
-    font-weight: bold;
-    text-transform: uppercase;
-}
+.birthday-next::after { content: " (Próximo)"; color: #ff6d00; font-size: 10px; font-weight: bold; text-transform: uppercase; }
 
-/* Animação */
 @keyframes pulse-green {
     0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.4); }
     70% { box-shadow: 0 0 0 6px rgba(46, 125, 50, 0); }
     100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
 }
 
-/* Badge do Setor */
 .setor-badge {
     display: block;
     font-size: 11px;
@@ -216,6 +202,7 @@ header::after {
     overflow: hidden;
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 5px;
 }
 
 .loading-msg {
@@ -285,7 +272,7 @@ header::after {
 }
 .active, .dot:hover { background-color: #002060; border-color: #fff; }
 
-/* --- 5. Botões --- */
+/* --- 5. BOTÕES DE ACESSO RÁPIDO (Melhorados) --- */
 .quick-access-grid {
     display: flex;
     justify-content: space-between;
@@ -295,20 +282,28 @@ header::after {
 .btn-card {
     flex: 1;
     background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    height: 90px;
+    /* Borda mais grossa e definida por padrão */
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    height: 100px; /* Um pouco mais alto */
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: transform 0.2s, box-shadow 0.2s;
-    padding: 5px;
+    transition: all 0.3s ease; /* Animação suave */
+    padding: 8px;
+    /* Sombra padrão para dar volume */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.08);
 }
 
+/* Efeito ao passar o mouse */
 .btn-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    border-color: #002060;
+    transform: translateY(-5px); /* Sobe um pouco */
+    /* Sombra azulada forte */
+    box-shadow: 0 8px 20px rgba(0, 51, 153, 0.2);
+    /* Borda fica Azul ITPS */
+    border-color: #003399;
+    /* Fundo ganha um leve tom azul para destacar */
+    background-color: #f4f9ff;
 }
 
 .btn-card img {
