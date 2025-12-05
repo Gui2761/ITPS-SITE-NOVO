@@ -1,5 +1,3 @@
-/* SCRIPT.JS - Versão Final (Com Reset de Timer no Carrossel) */
-
 // 1. LINK DA PLANILHA (CSV)
 const PLANILHA_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQgUIL86dKokj70mplCEmR528fb_k2L8oJFcpY5UFTwSc2sgYtZu_Qj1KavYaMzKncU9-lPzM52YH15/pub?output=csv";
 
