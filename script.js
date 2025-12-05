@@ -1,4 +1,6 @@
-// 1. CSV
+/* SCRIPT.JS - Versão Final (Com Reset de Timer no Carrossel) */
+
+// 1. LINK DA PLANILHA (CSV)
 const PLANILHA_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQgUIL86dKokj70mplCEmR528fb_k2L8oJFcpY5UFTwSc2sgYtZu_Qj1KavYaMzKncU9-lPzM52YH15/pub?output=csv";
 
 // 2. URLs
@@ -8,10 +10,11 @@ const ITPS_API_URL = "https://itps.se.gov.br/wp-json/wp/v2/posts?per_page=10&_em
 const PROXY_URL = "https://corsproxy.io/?" + encodeURIComponent(ITPS_API_URL);
 const PROXY_BASE = "https://corsproxy.io/?";
 
-// INÍCIO
+// --- INICIALIZAÇÃO ---
 carregarBlocoDeNotas();
 carregarCarrosselPrincipal();
 
+// Atualiza a lista de aniversariantes a cada 30 segundos
 setInterval(() => { carregarAniversariantesExcel(); }, 30000);
 
 async function carregarBlocoDeNotas() {
@@ -19,7 +22,7 @@ async function carregarBlocoDeNotas() {
     await carregarNoticiasInmetro();
 }
 
-// ANIVERSARIANTES
+// --- A. ANIVERSARIANTES ---
 async function carregarAniversariantesExcel() {
     const listaElem = document.getElementById('birthdays-list');
     if(!listaElem) return;
@@ -28,7 +31,6 @@ async function carregarAniversariantesExcel() {
         const urlSemCache = PLANILHA_URL + "&t=" + new Date().getTime();
         const response = await fetch(urlSemCache);
         const textoCSV = await response.text();
-
         const linhas = textoCSV.split('\n').slice(1);
         const aniversariantes = [];
 
@@ -39,9 +41,7 @@ async function carregarAniversariantesExcel() {
                 const nome = colunas[1].trim();
                 const mesTexto = colunas[2].trim();
                 const setor = colunas[3].trim();
-
                 const mesNumero = buscarNumeroMes(mesTexto);
-
                 if(nome && !isNaN(dia) && mesNumero > 0) {
                     aniversariantes.push({ nome, dia, mes: mesNumero, setor });
                 }
@@ -51,33 +51,22 @@ async function carregarAniversariantesExcel() {
         const hoje = new Date();
         const mesAtual = hoje.getMonth() + 1; 
         const diaAtual = hoje.getDate();
-        
         const listaDoMes = aniversariantes.filter(p => p.mes === mesAtual);
         const ordenados = listaDoMes.sort((a, b) => a.dia - b.dia);
         const proximo = ordenados.find(p => p.dia >= diaAtual);
 
         let htmlFinal = "";
-        
         if (ordenados.length === 0) {
             htmlFinal = "<li>Nenhum aniversariante encontrado neste mês.</li>";
         } else {
             ordenados.forEach(pessoa => {
                 let classeExtra = "";
-                if (pessoa.dia === diaAtual) {
-                    classeExtra = "birthday-today";
-                } else if (proximo && pessoa === proximo) {
-                    classeExtra = "birthday-next";
-                }
-                
-                htmlFinal += `
-                    <li class="${classeExtra}">
-                        Dia ${pessoa.dia} - <strong>${pessoa.nome}</strong>
-                        <span class="setor-badge">${pessoa.setor}</span>
-                    </li>`;
+                if (pessoa.dia === diaAtual) { classeExtra = "birthday-today"; } 
+                else if (proximo && pessoa === proximo) { classeExtra = "birthday-next"; }
+                htmlFinal += `<li class="${classeExtra}">Dia ${pessoa.dia} - <strong>${pessoa.nome}</strong><span class="setor-badge">${pessoa.setor}</span></li>`;
             });
         }
         listaElem.innerHTML = htmlFinal;
-
     } catch (error) {}
 }
 
@@ -90,7 +79,7 @@ function buscarNumeroMes(valor) {
     return index + 1;
 }
 
-// INMETRO
+// --- B. NOTÍCIAS INMETRO ---
 async function carregarNoticiasInmetro() {
     const newsElem = document.getElementById('inmetro-news');
     if(!newsElem) return;
@@ -98,32 +87,26 @@ async function carregarNoticiasInmetro() {
     try {
         const response = await fetch(PROXY_BASE + encodeURIComponent(INMETRO_RSS_URL));
         if (!response.ok) throw new Error("Erro Proxy XML");
-        
         const textoXML = await response.text();
         const parser = new DOMParser();
         const xmlDoc = parser.parseFromString(textoXML, "text/xml");
         const items = xmlDoc.querySelectorAll("item");
-        
         if (items.length === 0) throw new Error("XML vazio");
 
         let htmlNews = "";
         let contador = 0;
-        
         items.forEach(item => {
             if (contador >= 10) return;
             const titulo = item.querySelector("title").textContent;
             const link = item.querySelector("link").textContent;
             const dataPub = item.querySelector("pubDate").textContent;
-            
             const dataObj = new Date(dataPub);
             const dataF = dataObj.toLocaleDateString('pt-BR');
             const horaF = dataObj.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'}) + 'h';
-
             htmlNews += `<li><a href="${link}" target="_blank">${titulo}</a><span style="font-size: 11px; color: #666; display:block; margin-top:4px;">📅 ${dataF} às ${horaF}</span></li>`;
             contador++;
         });
         newsElem.innerHTML = htmlNews;
-
     } catch (error) {
         newsElem.innerHTML = `
             <li><a href="https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/inmetro-reforca-atuacao-do-brasil-em-forum-global-que-define-normas-de-seguranca-alimentar" target="_blank">Inmetro reforça atuação do Brasil em fórum global [Backup]</a></li>
@@ -133,7 +116,7 @@ async function carregarNoticiasInmetro() {
     }
 }
 
-// CARROSSEL ITPS
+// --- C. CARROSSEL ITPS ---
 async function carregarCarrosselPrincipal() {
     const carouselContainer = document.getElementById('news-carousel');
     const dotsContainer = document.getElementById('dots-container');
@@ -173,9 +156,7 @@ function montarCarrossel(listaNoticias, container, dotsContainer) {
         if (noticia._embedded && noticia._embedded['wp:featuredmedia']) {
             imagemUrl = noticia._embedded['wp:featuredmedia'][0].source_url;
         }
-
         const imgTag = `<img src="${imagemUrl}" alt="Notícia" onerror="this.onerror=null;this.src='images/Itps.png';">`;
-
         const slideDiv = document.createElement('div');
         slideDiv.className = 'carousel-slide fade';
         slideDiv.innerHTML = `<a href="${noticia.link}" target="_blank">${imgTag}<div class="text-caption">${noticia.title.rendered || noticia.title}</div></a>`;
@@ -186,8 +167,9 @@ function montarCarrossel(listaNoticias, container, dotsContainer) {
         dotsContainer.appendChild(dot);
     });
     showSlides(slideIndex);
-    if (window.timerSlide) clearInterval(window.timerSlide);
-    window.timerSlide = setInterval(() => plusSlides(1), 5000);
+    
+    // Inicia o timer pela primeira vez
+    resetCarouselTimer();
 }
 
 function usarDadosDeSimulacao(container, dotsContainer) {
@@ -204,9 +186,25 @@ function usarDadosDeSimulacao(container, dotsContainer) {
     montarCarrossel(noticiasFalsas, container, dotsContainer);
 }
 
+// --- CONTROLE DO CARROSSEL (COM RESET DE TIMER) ---
 let slideIndex = 1;
-function plusSlides(n) { showSlides(slideIndex += n); }
-function currentSlide(n) { showSlides(slideIndex = n); }
+
+// Função para reiniciar o relógio
+function resetCarouselTimer() {
+    if (window.timerSlide) clearInterval(window.timerSlide);
+    window.timerSlide = setInterval(() => plusSlides(1), 5000); // 5 segundos
+}
+
+function plusSlides(n) { 
+    showSlides(slideIndex += n); 
+    resetCarouselTimer(); // Reseta ao clicar na seta
+}
+
+function currentSlide(n) { 
+    showSlides(slideIndex = n); 
+    resetCarouselTimer(); // Reseta ao clicar na bolinha
+}
+
 function showSlides(n) {
   let slides = document.getElementsByClassName("carousel-slide");
   let dots = document.getElementsByClassName("dot");
