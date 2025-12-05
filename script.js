@@ -1,12 +1,15 @@
-/* SCRIPT.JS - Final com Leitura Correta da Planilha e Botão TI */
+/* SCRIPT.JS - Versão Oficial para Servidor (ITPS + Inmetro) */
 
-// 1. SEU LINK CSV (Gerado e confirmado por você)
+// 1. LINK DA PLANILHA (CSV)
 const PLANILHA_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQgUIL86dKokj70mplCEmR528fb_k2L8oJFcpY5UFTwSc2sgYtZu_Qj1KavYaMzKncU9-lPzM52YH15/pub?output=csv";
 
-// 2. URLs DO GOVERNO
+// 2. URLs OFICIAIS
 const INMETRO_RSS_URL = "https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/RSS";
+// Conversor RSS para JSON
 const RSS_API = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(INMETRO_RSS_URL);
+
 const ITPS_API_URL = "https://itps.se.gov.br/wp-json/wp/v2/posts?per_page=10&_embed";
+// Proxy de segurança (Fallback)
 const PROXY_URL = "https://corsproxy.io/?" + encodeURIComponent(ITPS_API_URL);
 const PROXY_BASE = "https://corsproxy.io/?";
 
@@ -25,31 +28,29 @@ async function carregarBlocoDeNotas() {
 }
 
 // ----------------------------------------------------
-// A. ANIVERSARIANTES (Lê Planilha do RH)
+// A. ANIVERSARIANTES (Lógica: Coluna 0=Dia, 1=Nome)
 // ----------------------------------------------------
 async function carregarAniversariantesExcel() {
     const listaElem = document.getElementById('birthdays-list');
     if(!listaElem) return;
 
     try {
+        // Cache Buster
         const urlSemCache = PLANILHA_URL + "&t=" + new Date().getTime();
         const response = await fetch(urlSemCache);
         const textoCSV = await response.text();
 
-        // Pula o cabeçalho (linha 1)
         const linhas = textoCSV.split('\n').slice(1);
         const aniversariantes = [];
 
         linhas.forEach(linha => {
-            // Divide as colunas: Nome, Dia, Mes, Setor
             const colunas = linha.split(',');
-            
             if (colunas.length >= 4) {
-                // Removemos acentos e espaços antes de processar
-                const dia = parseInt(colunas[0].trim()); // Na sua imagem, DIA é a 1ª coluna
-                const nome = colunas[1].trim();          // NOME é a 2ª coluna
-                const mesTexto = colunas[2].trim();      // MÊS é a 3ª coluna
-                const setor = colunas[3].trim();         // SETOR é a 4ª coluna
+                // Ajuste conforme sua validação anterior:
+                const dia = parseInt(colunas[0].trim()); 
+                const nome = colunas[1].trim();          
+                const mesTexto = colunas[2].trim();      
+                const setor = colunas[3].trim();         
 
                 const mesNumero = buscarNumeroMes(mesTexto);
 
@@ -59,15 +60,13 @@ async function carregarAniversariantesExcel() {
             }
         });
 
-        // FILTRO DE MÊS ATUAL
         const hoje = new Date();
-        const mesAtual = hoje.getMonth() + 1; // JS usa 0-11, então +1
+        const mesAtual = hoje.getMonth() + 1; 
         const diaAtual = hoje.getDate();
         
-        // Pega só quem é do mês atual
         const listaDoMes = aniversariantes.filter(p => p.mes === mesAtual);
         const ordenados = listaDoMes.sort((a, b) => a.dia - b.dia);
-        const proximo = ordenados.find(p => p.dia > diaAtual);
+        const proximo = ordenados.find(p => p.dia >= diaAtual);
 
         let htmlFinal = "";
         
@@ -92,66 +91,49 @@ async function carregarAniversariantesExcel() {
         listaElem.innerHTML = htmlFinal;
 
     } catch (error) {
-        // Silencioso
+        // Silencioso em produção
     }
 }
 
-// Função para traduzir "Janeiro" para "1", "Dezembro" para "12"
 function buscarNumeroMes(valor) {
     if(!valor) return 0;
     if(!isNaN(valor)) return parseInt(valor);
-    
-    const meses = [
-        "janeiro", "fevereiro", "março", "abril", "maio", "junho", 
-        "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"
-    ];
-    // Remove acentos e converte para minúsculo
-    const limpo = valor.toLowerCase().trim()
-        .replace('ç','c').replace('á','a').replace('é','e');
-    
-    // Procura o início do nome (ex: "fev" acha "fevereiro")
+    const meses = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+    const limpo = valor.toLowerCase().trim().replace('ç','c').replace('á','a').replace('é','e');
     const index = meses.findIndex(m => m.startsWith(limpo));
     return index + 1;
 }
 
 // ----------------------------------------------------
-// B. NOTÍCIAS INMETRO (RSS + Backup)
+// B. NOTÍCIAS INMETRO (Oficial)
 // ----------------------------------------------------
 async function carregarNoticiasInmetro() {
     const newsElem = document.getElementById('inmetro-news');
     if(!newsElem) return;
+    
+    // Reseta título caso tenha ficado o do teste
+    const h4 = newsElem.parentElement.querySelector('h4');
+    if(h4) h4.innerText = "📢 Notícias Inmetro";
 
     try {
-        const response = await fetch(PROXY_BASE + encodeURIComponent(INMETRO_RSS_URL));
-        if (!response.ok) throw new Error("Erro Proxy XML");
+        const response = await fetch(RSS_API);
+        const data = await response.json();
+        if (data.status !== 'ok') throw new Error("Erro Feed");
         
-        const textoXML = await response.text();
-        const parser = new DOMParser();
-        const xmlDoc = parser.parseFromString(textoXML, "text/xml");
-        const items = xmlDoc.querySelectorAll("item");
-        
-        if (items.length === 0) throw new Error("XML vazio");
-
+        const noticias = data.items.slice(0, 10); 
         let htmlNews = "";
-        let contador = 0;
         
-        items.forEach(item => {
-            if (contador >= 10) return; // Limite de 10
-            const titulo = item.querySelector("title").textContent;
-            const link = item.querySelector("link").textContent;
-            const dataPub = item.querySelector("pubDate").textContent;
+        noticias.forEach(noticia => {
+            const dataOriginal = new Date(noticia.pubDate);
+            const dataF = dataOriginal.toLocaleDateString('pt-BR');
+            const horaF = dataOriginal.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'}) + 'h';
             
-            const dataObj = new Date(dataPub);
-            const dataF = dataObj.toLocaleDateString('pt-BR');
-            const horaF = dataObj.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'}) + 'h';
-
-            htmlNews += `<li><a href="${link}" target="_blank">${titulo}</a><span style="font-size: 11px; color: #666; display:block; margin-top:4px;">📅 ${dataF} às ${horaF}</span></li>`;
-            contador++;
+            htmlNews += `<li><a href="${noticia.link}" target="_blank">${noticia.title}</a><span style="font-size: 11px; color: #666; display:block; margin-top:4px;">📅 ${dataF} às ${horaF}</span></li>`;
         });
         newsElem.innerHTML = htmlNews;
 
     } catch (error) {
-        // Backup das notícias reais
+        // Backup
         newsElem.innerHTML = `
             <li><a href="https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/inmetro-reforca-atuacao-do-brasil-em-forum-global-que-define-normas-de-seguranca-alimentar" target="_blank">Inmetro reforça atuação do Brasil em fórum global [Backup]</a></li>
             <li><a href="https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/inmetro-inaugura-delegacia-cibernetica-em-sao-paulo-para-reforcar-fiscalizacao-do-comercio-on-line" target="_blank">Inmetro inaugura Delegacia Cibernética em SP [Backup]</a></li>
@@ -161,7 +143,7 @@ async function carregarNoticiasInmetro() {
 }
 
 // ----------------------------------------------------
-// C. CARROSSEL ITPS (Com Fallback)
+// C. CARROSSEL ITPS (Híbrido: Proxy + Direto)
 // ----------------------------------------------------
 async function carregarCarrosselPrincipal() {
     const carouselContainer = document.getElementById('news-carousel');
@@ -170,6 +152,7 @@ async function carregarCarrosselPrincipal() {
 
     if(loadingMsg) loadingMsg.innerText = "Atualizando...";
 
+    // 1. Tenta PROXY (Para seu teste agora)
     try {
         const response = await fetch(PROXY_URL);
         if (response.ok) {
@@ -180,6 +163,7 @@ async function carregarCarrosselPrincipal() {
         }
     } catch (e) {}
 
+    // 2. Tenta DIRETO (Para o servidor da Intranet)
     try {
         const response = await fetch(ITPS_API_URL);
         if (response.ok) {
@@ -190,6 +174,7 @@ async function carregarCarrosselPrincipal() {
         }
     } catch (e) {}
 
+    // 3. Modo Offline
     if(loadingMsg) loadingMsg.remove();
     usarDadosDeSimulacao(carouselContainer, dotsContainer);
 }
@@ -197,19 +182,18 @@ async function carregarCarrosselPrincipal() {
 function montarCarrossel(listaNoticias, container, dotsContainer) {
     container.querySelectorAll('.carousel-slide').forEach(e => e.remove());
     dotsContainer.innerHTML = "";
+    
     listaNoticias.forEach((noticia, index) => {
         let imagemUrl = 'images/Itps.png'; 
         if (noticia._embedded && noticia._embedded['wp:featuredmedia']) {
             imagemUrl = noticia._embedded['wp:featuredmedia'][0].source_url;
         }
-
         const imgTag = `<img src="${imagemUrl}" alt="Notícia" onerror="this.onerror=null;this.src='images/Itps.png';">`;
 
         const slideDiv = document.createElement('div');
         slideDiv.className = 'carousel-slide fade';
         slideDiv.innerHTML = `<a href="${noticia.link}" target="_blank">${imgTag}<div class="text-caption">${noticia.title.rendered || noticia.title}</div></a>`;
         container.insertBefore(slideDiv, document.querySelector('.prev'));
-        
         const dot = document.createElement('span');
         dot.className = 'dot';
         dot.onclick = function() { currentSlide(index + 1) };

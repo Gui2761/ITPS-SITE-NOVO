@@ -1,4 +1,4 @@
-/* ARQUIVO: style.css - Design Final Azul */
+/* ARQUIVO: style.css - Visual Final Corrigido (Carrossel e Texto) */
 
 * {
     margin: 0;
@@ -21,21 +21,20 @@
 
 body {
     background-color: var(--bg-body);
-    /* Fundo degradê sutil */
     background-image: linear-gradient(135deg, 
-        transparent 70%, 
-        #00285f 70%, #00285f 80%, 
-        #009639 80%, #009639 90%, 
-        #ffcc00 90%);
+        transparent 75%, 
+        #00285f 75%, #00285f 83%, 
+        #009639 83%, #009639 91%, 
+        #ffcc00 91%);
     background-attachment: fixed;
     min-height: 100vh;
     font-size: 16px;
 }
 
-/* --- CABEÇALHO AZUL --- */
+/* --- CABEÇALHO --- */
 header {
     background-color: var(--header-bg);
-    height: 150px; /* Altura aumentada para a logo caber bem */
+    height: 140px; 
     display: flex;
     justify-content: center;
     align-items: center;
@@ -43,7 +42,7 @@ header {
     overflow: hidden; 
 }
 
-/* Faixa Tricolor no Rodapé */
+/* Faixa Tricolor */
 header::after {
     content: "";
     position: absolute;
@@ -59,11 +58,12 @@ header::after {
     z-index: 1;
 }
 
-/* Container da Logo (Transparente) */
+/* LOGO NO CABEÇALHO */
 .logo-container {
-    background-color: transparent;
+    background-color: transparent !important;
     padding: 0;
     box-shadow: none;
+    border: none;
     z-index: 10;
     height: 100%;
     width: 100%;
@@ -72,13 +72,13 @@ header::after {
     align-items: center;
 }
 
-/* Imagem da Logo */
 .logo-container img {
-    height: 90%; 
+    height: 85%;
     width: auto;
-    max-width: 95%;
+    max-width: 90%;
     display: block;
     object-fit: contain;
+    background: transparent;
 }
 
 /* --- Layout --- */
@@ -98,6 +98,7 @@ header::after {
     min-width: 250px;
     height: fit-content;
     box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+    border-radius: 5px;
 }
 
 .notepad-header {
@@ -105,6 +106,7 @@ header::after {
     padding: 15px;
     border-bottom: 1px solid var(--border-color);
     text-align: center;
+    border-radius: 5px 5px 0 0;
 }
 
 .notepad-header h3 {
@@ -141,7 +143,7 @@ header::after {
 .sidebar-section a { text-decoration: none; color: #333; }
 .sidebar-section a:hover { color: var(--link-hover); text-decoration: underline; }
 
-/* Destaques Aniversário */
+/* Aniversariantes */
 .birthday-today {
     background-color: #e8f5e9;
     border-left: 5px solid #2e7d32;
@@ -188,7 +190,7 @@ header::after {
     margin: 20px 0;
 }
 
-/* --- Carrossel --- */
+/* --- Carrossel (CORREÇÕES AQUI) --- */
 .content-area {
     flex: 1;
     display: flex;
@@ -204,6 +206,7 @@ header::after {
     overflow: hidden;
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 5px;
 }
 
 .loading-msg {
@@ -217,10 +220,10 @@ header::after {
 
 .carousel-slide img {
     width: 100%;
-    height: 400px;
-    object-fit: contain;
+    height: 100%; /* Garante que ocupe toda a altura do container */
+    /* --- CORREÇÃO 1: Preencher totalmente --- */
+    object-fit: cover; /* Mudado de 'contain' para 'cover' para preencher tudo */
     display: block;
-    background-color: #fff;
 }
 
 .text-caption {
@@ -230,7 +233,9 @@ header::after {
     background: linear-gradient(to top, var(--caption-bg), transparent);
     color: #fff;
     font-size: 18px;
-    padding: 40px 20px 20px 20px;
+    /* --- CORREÇÃO 2: Afastar texto das bolinhas --- */
+    /* Aumentei o padding inferior (último valor) de 20px para 60px */
+    padding: 30px 20px 40px 20px; 
     text-align: center;
     text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
 }
@@ -273,7 +278,7 @@ header::after {
 }
 .active, .dot:hover { background-color: #002060; border-color: #fff; }
 
-/* --- Botões Acesso Rápido --- */
+/* --- BOTÕES ACESSO RÁPIDO --- */
 .quick-access-grid {
     display: flex;
     justify-content: space-between;
@@ -282,30 +287,36 @@ header::after {
 
 .btn-card {
     flex: 1;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    height: 90px;
+    background: #fff !important;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    height: 100px;
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: transform 0.2s, box-shadow 0.2s;
-    padding: 5px;
+    transition: all 0.3s ease;
+    padding: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+    overflow: hidden;
 }
 
 .btn-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    border-color: #002060;
+    box-shadow: 0 8px 20px rgba(0, 51, 153, 0.2);
+    border-color: #003399;
+    background-color: #f4f9ff !important;
 }
 
 .btn-card img {
-    max-width: 95%;
-    max-height: 90%;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
     object-fit: contain;
+    background: transparent;
 }
 
-/* --- BOTÃO CHAMADO TI (FLUTUANTE) --- */
+/* --- BOTÃO FLUTUANTE --- */
 .fab-container {
     position: fixed;
     bottom: 30px;
@@ -315,7 +326,7 @@ header::after {
 }
 
 .fab-btn {
-    background-color: #003399; /* Azul ITPS */
+    background-color: #003399;
     color: white;
     border: 2px solid #ffcc00;
     padding: 15px 25px;
@@ -341,7 +352,7 @@ header::after {
     60% {transform: translateY(-5px);}
 }
 
-/* --- JANELA MODAL (Formulário) --- */
+/* --- MODAL --- */
 .modal-overlay {
     display: none;
     position: fixed;
