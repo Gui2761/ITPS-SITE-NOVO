@@ -1,4 +1,4 @@
-/* ARQUIVO: style.css - Visual Final Corrigido (Carrossel e Texto) */
+/* ARQUIVO: style.css - Versão Limpa */
 
 * {
     margin: 0;
@@ -10,7 +10,7 @@
 :root {
     --bg-body: #fff;
     --text-color: #333;
-    --header-bg: #013e97; /* Azul Oficial */
+    --header-bg: #013e97;
     --card-bg: #fff;
     --border-color: #ccc;
     --sidebar-header: #f4f4f4;
@@ -31,7 +31,6 @@ body {
     font-size: 16px;
 }
 
-/* --- CABEÇALHO --- */
 header {
     background-color: var(--header-bg);
     height: 140px; 
@@ -42,7 +41,6 @@ header {
     overflow: hidden; 
 }
 
-/* Faixa Tricolor */
 header::after {
     content: "";
     position: absolute;
@@ -58,12 +56,10 @@ header::after {
     z-index: 1;
 }
 
-/* LOGO NO CABEÇALHO */
 .logo-container {
-    background-color: transparent !important;
+    background-color: transparent;
     padding: 0;
     box-shadow: none;
-    border: none;
     z-index: 10;
     height: 100%;
     width: 100%;
@@ -73,15 +69,13 @@ header::after {
 }
 
 .logo-container img {
-    height: 85%;
+    height: 90%; 
     width: auto;
-    max-width: 90%;
+    max-width: 95%;
     display: block;
     object-fit: contain;
-    background: transparent;
 }
 
-/* --- Layout --- */
 .main-container {
     display: flex;
     max-width: 1200px;
@@ -90,7 +84,6 @@ header::after {
     padding: 0 20px;
 }
 
-/* --- Sidebar --- */
 .sidebar {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -190,7 +183,7 @@ header::after {
     margin: 20px 0;
 }
 
-/* --- Carrossel (CORREÇÕES AQUI) --- */
+/* Carrossel */
 .content-area {
     flex: 1;
     display: flex;
@@ -220,10 +213,10 @@ header::after {
 
 .carousel-slide img {
     width: 100%;
-    height: 100%; /* Garante que ocupe toda a altura do container */
-    /* --- CORREÇÃO 1: Preencher totalmente --- */
-    object-fit: cover; /* Mudado de 'contain' para 'cover' para preencher tudo */
+    height: 400px;
+    object-fit: contain;
     display: block;
+    background-color: #fff;
 }
 
 .text-caption {
@@ -233,9 +226,7 @@ header::after {
     background: linear-gradient(to top, var(--caption-bg), transparent);
     color: #fff;
     font-size: 18px;
-    /* --- CORREÇÃO 2: Afastar texto das bolinhas --- */
-    /* Aumentei o padding inferior (último valor) de 20px para 60px */
-    padding: 30px 20px 40px 20px; 
+    padding: 40px 20px 20px 20px;
     text-align: center;
     text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
 }
@@ -278,7 +269,7 @@ header::after {
 }
 .active, .dot:hover { background-color: #002060; border-color: #fff; }
 
-/* --- BOTÕES ACESSO RÁPIDO --- */
+/* Botões */
 .quick-access-grid {
     display: flex;
     justify-content: space-between;
@@ -287,7 +278,7 @@ header::after {
 
 .btn-card {
     flex: 1;
-    background: #fff !important;
+    background: var(--card-bg);
     border: 2px solid #ddd;
     border-radius: 10px;
     height: 100px;
@@ -295,106 +286,22 @@ header::after {
     justify-content: center;
     align-items: center;
     transition: all 0.3s ease;
-    padding: 10px;
+    padding: 8px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.08);
-    overflow: hidden;
 }
 
 .btn-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(0, 51, 153, 0.2);
     border-color: #003399;
-    background-color: #f4f9ff !important;
+    background-color: #f4f9ff;
 }
 
 .btn-card img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
+    max-width: 95%;
+    max-height: 90%;
     object-fit: contain;
-    background: transparent;
 }
-
-/* --- BOTÃO FLUTUANTE --- */
-.fab-container {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    z-index: 1000;
-    animation: bounce 2s infinite;
-}
-
-.fab-btn {
-    background-color: #003399;
-    color: white;
-    border: 2px solid #ffcc00;
-    padding: 15px 25px;
-    border-radius: 50px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.fab-btn:hover {
-    background-color: #009639;
-    transform: scale(1.05);
-}
-
-@keyframes bounce {
-    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-    40% {transform: translateY(-10px);}
-    60% {transform: translateY(-5px);}
-}
-
-/* --- MODAL --- */
-.modal-overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0,0,0,0.7);
-    z-index: 2000;
-    justify-content: center;
-    align-items: center;
-}
-
-.modal-content {
-    background-color: #fff;
-    padding: 20px;
-    border-radius: 10px;
-    width: 90%;
-    max-width: 600px;
-    position: relative;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-    border-top: 10px solid #003399;
-}
-
-.modal-content h3 {
-    margin-top: 0;
-    color: #333;
-    text-align: center;
-    margin-bottom: 15px;
-}
-
-.close-modal {
-    position: absolute;
-    top: 5px;
-    right: 15px;
-    color: #aaa;
-    font-size: 28px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.close-modal:hover { color: red; }
 
 @media (max-width: 768px) {
     .main-container { flex-direction: column; }
