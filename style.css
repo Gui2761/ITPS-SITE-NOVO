@@ -1,4 +1,4 @@
-/* ARQUIVO: style.css - Versão Limpa */
+/* ARQUIVO: style.css - Design Final (Sem Modal + Correções Visuais) */
 
 * {
     margin: 0;
@@ -10,7 +10,7 @@
 :root {
     --bg-body: #fff;
     --text-color: #333;
-    --header-bg: #013e97;
+    --header-bg: #013e97; /* Azul Oficial */
     --card-bg: #fff;
     --border-color: #ccc;
     --sidebar-header: #f4f4f4;
@@ -31,6 +31,7 @@ body {
     font-size: 16px;
 }
 
+/* --- CABEÇALHO --- */
 header {
     background-color: var(--header-bg);
     height: 140px; 
@@ -47,7 +48,7 @@ header::after {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 7px;
+    height: 7px; /* Faixa fina */
     background: linear-gradient(to right, 
         #00a0e1 0%, #00a0e1 33.3%, 
         #009639 33.3%, #009639 66.6%, 
@@ -76,6 +77,7 @@ header::after {
     object-fit: contain;
 }
 
+/* --- Layout --- */
 .main-container {
     display: flex;
     max-width: 1200px;
@@ -183,7 +185,7 @@ header::after {
     margin: 20px 0;
 }
 
-/* Carrossel */
+/* --- Carrossel (CORRIGIDO) --- */
 .content-area {
     flex: 1;
     display: flex;
@@ -213,8 +215,8 @@ header::after {
 
 .carousel-slide img {
     width: 100%;
-    height: 400px;
-    object-fit: contain;
+    height: 100%; /* Garante altura total */
+    object-fit: cover; /* Preenche sem deixar espaço vazio */
     display: block;
     background-color: #fff;
 }
@@ -226,7 +228,8 @@ header::after {
     background: linear-gradient(to top, var(--caption-bg), transparent);
     color: #fff;
     font-size: 18px;
-    padding: 40px 20px 20px 20px;
+    /* Padding inferior aumentado para afastar texto das bolinhas */
+    padding: 30px 20px 40px 20px; 
     text-align: center;
     text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
 }
@@ -269,7 +272,7 @@ header::after {
 }
 .active, .dot:hover { background-color: #002060; border-color: #fff; }
 
-/* Botões */
+/* --- Botões Acesso Rápido --- */
 .quick-access-grid {
     display: flex;
     justify-content: space-between;
@@ -278,7 +281,7 @@ header::after {
 
 .btn-card {
     flex: 1;
-    background: var(--card-bg);
+    background: #fff !important;
     border: 2px solid #ddd;
     border-radius: 10px;
     height: 100px;
@@ -286,21 +289,25 @@ header::after {
     justify-content: center;
     align-items: center;
     transition: all 0.3s ease;
-    padding: 8px;
+    padding: 10px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+    overflow: hidden;
 }
 
 .btn-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(0, 51, 153, 0.2);
     border-color: #003399;
-    background-color: #f4f9ff;
+    background-color: #f4f9ff !important;
 }
 
 .btn-card img {
-    max-width: 95%;
-    max-height: 90%;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
     object-fit: contain;
+    background: transparent;
 }
 
 @media (max-width: 768px) {
