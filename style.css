@@ -8,7 +8,7 @@
 :root {
     --bg-body: #fff;
     --text-color: #333;
-    --header-bg: #013e97; /* Azul Oficial */
+    --header-bg: #013e97;
     --card-bg: #fff;
     --border-color: #ccc;
     --sidebar-header: #f4f4f4;
@@ -46,7 +46,7 @@ header::after {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 7px; /* Faixa fina */
+    height: 7px;
     background: linear-gradient(to right, 
         #00a0e1 0%, #00a0e1 33.3%, 
         #009639 33.3%, #009639 66.6%, 
@@ -183,7 +183,7 @@ header::after {
     margin: 20px 0;
 }
 
-/* --- Carrossel (CORRIGIDO) --- */
+/* --- Carrossel --- */
 .content-area {
     flex: 1;
     display: flex;
@@ -213,8 +213,8 @@ header::after {
 
 .carousel-slide img {
     width: 100%;
-    height: 100%; /* Garante altura total */
-    object-fit: cover; /* Preenche sem deixar espaço vazio */
+    height: 100%;
+    object-fit: cover;
     display: block;
     background-color: #fff;
 }
@@ -226,7 +226,6 @@ header::after {
     background: linear-gradient(to top, var(--caption-bg), transparent);
     color: #fff;
     font-size: 18px;
-    /* Padding inferior aumentado para afastar texto das bolinhas */
     padding: 30px 20px 40px 20px; 
     text-align: center;
     text-shadow: 1px 1px 2px rgba(0,0,0,0.8);

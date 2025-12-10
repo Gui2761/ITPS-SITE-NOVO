@@ -12,7 +12,6 @@ const PROXY_BASE = "https://corsproxy.io/?";
 carregarBlocoDeNotas();
 carregarCarrosselPrincipal();
 
-// Atualiza a lista de aniversariantes a cada 30 segundos
 setInterval(() => { carregarAniversariantesExcel(); }, 30000);
 
 async function carregarBlocoDeNotas() {
@@ -166,7 +165,7 @@ function montarCarrossel(listaNoticias, container, dotsContainer) {
     });
     showSlides(slideIndex);
     
-    // Inicia o timer pela primeira vez
+   
     resetCarouselTimer();
 }
 
@@ -184,23 +183,23 @@ function usarDadosDeSimulacao(container, dotsContainer) {
     montarCarrossel(noticiasFalsas, container, dotsContainer);
 }
 
-// --- CONTROLE DO CARROSSEL (COM RESET DE TIMER) ---
+
 let slideIndex = 1;
 
-// Função para reiniciar o relógio
+
 function resetCarouselTimer() {
     if (window.timerSlide) clearInterval(window.timerSlide);
-    window.timerSlide = setInterval(() => plusSlides(1), 5000); // 5 segundos
+    window.timerSlide = setInterval(() => plusSlides(1), 5000); 
 }
 
 function plusSlides(n) { 
     showSlides(slideIndex += n); 
-    resetCarouselTimer(); // Reseta ao clicar na seta
+    resetCarouselTimer();
 }
 
 function currentSlide(n) { 
     showSlides(slideIndex = n); 
-    resetCarouselTimer(); // Reseta ao clicar na bolinha
+    resetCarouselTimer();
 }
 
 function showSlides(n) {
