@@ -33,14 +33,12 @@
                 <h3>Bloco de Notas Oficial</h3>
             </div>
             <div class="notepad-content">
-                
                 <div class="sidebar-section">
                     <h4>🎂 Aniversariantes do Mês</h4>
                     <ul id="birthdays-list">
                         <li><i>Carregando planilha...</i></li>
                     </ul>
                 </div>
-
             </div>
         </aside>
 
@@ -71,17 +69,27 @@
                         <h4>Consulta CATMAT (Estoque)</h4>
                         <p>Busque códigos padronizados para o almoxarifado do ITPS.</p>
                         <div class="search-box">
-                            <input type="text" id="catmat-input" placeholder="Ex: Microscópio, Reagente...">
-                            <button onclick="buscarMaterial()">Buscar</button>
+                            <input type="text" id="catmat-input" placeholder="Ex: papel, caneta...">
+                            <button id="btn-catmat" onclick="buscarMaterial()">Buscar</button>
                         </div>
+                        <div id="aviso-cache-catmat" class="alerta-cache" style="display:none;"></div>
                         <ul id="catmat-results" class="results-list"></ul>
                     </div>
 
                     <div class="compras-card">
                         <h4>Últimos Editais (Lei 14.133)</h4>
                         <p>Monitoramento automático de processos ativos.</p>
+                        <div id="aviso-cache-licitacoes" class="alerta-cache" style="display:none;"></div>
                         <ul id="licitacoes-results" class="results-list">
-                            <li><i>Carregando processos...</i></li>
+                            <li><div class="loader"></div> Carregando processos...</li>
+                        </ul>
+                    </div>
+
+                    <div class="compras-card">
+                        <h4>Radar ITPS (Diário Oficial)</h4>
+                        <p>Últimas publicações relacionadas ao Instituto.</p>
+                        <ul id="diario-results" class="results-list">
+                            <li><div class="loader"></div> Raspando Diário Oficial...</li>
                         </ul>
                     </div>
                 </div>

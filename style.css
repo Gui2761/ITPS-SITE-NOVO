@@ -240,14 +240,16 @@ header::after {
     margin: 0;
 }
 
+/* FLEXBOX RESPONSIVO - Resolve o esmagamento das caixas */
 .compras-grid {
     display: flex;
+    flex-wrap: wrap; 
     gap: 20px;
     padding: 20px;
 }
 
 .compras-card {
-    flex: 1;
+    flex: 1 1 350px; 
     background: #f9f9f9;
     border: 1px solid #ddd;
     border-radius: 8px;
@@ -294,6 +296,11 @@ header::after {
     background-color: #007a2e;
 }
 
+.search-box button:disabled {
+    background-color: #ccc !important;
+    cursor: not-allowed;
+}
+
 .results-list {
     list-style: none;
     padding: 0;
@@ -321,6 +328,35 @@ header::after {
     border-radius: 3px;
     font-weight: bold;
     margin-top: 5px;
+}
+
+/* Animação de Carregamento (Spinners) */
+.loader {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #009639;
+    border-radius: 50%;
+    width: 15px;
+    height: 15px;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Aviso de Cache (Quando o governo cai) */
+.alerta-cache {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-bottom: 10px;
+    border-left: 4px solid #ffeeba;
 }
 
 @media (max-width: 768px) {
