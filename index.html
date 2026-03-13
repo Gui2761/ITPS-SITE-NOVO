@@ -7,7 +7,6 @@
     
     <link rel="icon" type="image/png" href="images/Itpss.png">
     <link rel="shortcut icon" type="image/png" href="images/Itpss.png">
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -42,27 +41,11 @@
                     </ul>
                 </div>
 
-                <hr class="divider">
-
-                <div class="sidebar-section">
-                    <h4>📢 Notícias Inmetro</h4>
-                    <ul id="inmetro-news">
-                        <li><i>Carregando feed...</i></li>
-                    </ul>
-                </div>
-
             </div>
         </aside>
 
         <main class="content-area">
             
-            <div class="carousel-container" id="news-carousel">
-                <div class="loading-msg">Carregando notícias...</div>
-                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-                <a class="next" onclick="plusSlides(1)">&#10095;</a>
-                <div class="dots-container" id="dots-container"></div>
-            </div>
-
             <div class="quick-access-grid">
                 <a href="http://expresso.se.gov.br/" target="_blank" class="btn-card">
                     <img src="images/Expresso.png" alt="Expresso">
@@ -73,10 +56,36 @@
                 <a href="http://edoc.se.gov.br/" target="_blank" class="btn-card">
                     <img src="images/E-doc Sergipe.png" alt="e-doc">
                 </a>
-                <a href="https://iose.se.gov.br/diario-oficial" target="_blank" class="btn-card">
+                <a href="https://iose.se.gov.br/buscanova/#/p=1&q=ITPS" target="_blank" class="btn-card">
                     <img src="images/Diario oficial.png" alt="Diário Oficial">
                 </a>
             </div>
+
+            <section class="compras-dashboard">
+                <div class="compras-header">
+                    <h3>📊 Painel de Compras e Logística (Compras.gov.br)</h3>
+                </div>
+                
+                <div class="compras-grid">
+                    <div class="compras-card">
+                        <h4>Consulta CATMAT (Estoque)</h4>
+                        <p>Busque códigos padronizados para o almoxarifado do ITPS.</p>
+                        <div class="search-box">
+                            <input type="text" id="catmat-input" placeholder="Ex: Microscópio, Reagente...">
+                            <button onclick="buscarMaterial()">Buscar</button>
+                        </div>
+                        <ul id="catmat-results" class="results-list"></ul>
+                    </div>
+
+                    <div class="compras-card">
+                        <h4>Últimos Editais (Lei 14.133)</h4>
+                        <p>Monitoramento automático de processos ativos.</p>
+                        <ul id="licitacoes-results" class="results-list">
+                            <li><i>Carregando processos...</i></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
 
         </main>
     </div>
