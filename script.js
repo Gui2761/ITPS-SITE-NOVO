@@ -70,7 +70,7 @@ function buscarNumeroMes(valor) {
 
 // --- B. INTEGRAÇÃO VIA BACKEND PRÓPRIO (PYTHON) ---
 
-const MEU_BACKEND_URL = "http://localhost:8000";
+const MEU_BACKEND_URL = "http://127.0.0.1:8000";
 
 // Ferramenta 1: CATMAT (Materiais)
 async function buscarMaterial() {
