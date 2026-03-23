@@ -4,18 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal ITPS - Sergipe</title>
-    
     <link rel="icon" type="image/png" href="images/Itpss.png">
-    <link rel="shortcut icon" type="image/png" href="images/Itpss.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <div vw class="enabled">
         <div vw-access-button class="active"></div>
-        <div vw-plugin-wrapper>
-            <div class="vw-plugin-top-wrapper"></div>
-        </div>
+        <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
     </div>
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
     <script> new window.VLibras.Widget('https://vlibras.gov.br/app'); </script>
@@ -27,78 +22,49 @@
     </header>
 
     <div class="main-container">
-        
         <aside class="sidebar">
-            <div class="notepad-header">
-                <h3>Bloco de Notas Oficial</h3>
-            </div>
+            <div class="notepad-header"><h3>Ouvidoria ITPS</h3></div>
             <div class="notepad-content">
                 <div class="sidebar-section">
-                    <h4>🎂 Aniversariantes do Mês</h4>
-                    <ul id="birthdays-list">
-                        <li><i>Carregando planilha...</i></li>
-                    </ul>
+                    <h4>📢 Fala.BR</h4>
+                    <ul id="falabr-list"><li><i>Carregando protocolos...</i></li></ul>
                 </div>
             </div>
         </aside>
 
         <main class="content-area">
-            
             <div class="quick-access-grid">
-                <a href="http://expresso.se.gov.br/" target="_blank" class="btn-card">
-                    <img src="images/Expresso.png" alt="Expresso">
-                </a>
-                <a href="https://igesp.sefaz.se.gov.br/sfi_com_sca/PRMontarMenuAcesso" target="_blank" class="btn-card">
-                    <img src="images/i-gesp.png" alt="i-gesp">
-                </a>
-                <a href="http://edoc.se.gov.br/" target="_blank" class="btn-card">
-                    <img src="images/E-doc Sergipe.png" alt="e-doc">
-                </a>
-                <a href="https://iose.se.gov.br/buscanova/#/p=1&q=ITPS" target="_blank" class="btn-card">
-                    <img src="images/Diario oficial.png" alt="Diário Oficial">
-                </a>
+                <a href="http://expresso.se.gov.br/" target="_blank" class="btn-card"><img src="images/Expresso.png" alt="Expresso"></a>
+                <a href="https://igesp.sefaz.se.gov.br/" target="_blank" class="btn-card"><img src="images/i-gesp.png" alt="i-gesp"></a>
+                <a href="http://edoc.se.gov.br/" target="_blank" class="btn-card"><img src="images/E-doc Sergipe.png" alt="e-doc"></a>
+                <a href="https://falabr.cgu.gov.br/" target="_blank" class="btn-card"><div style="font-weight:bold; color:#003399;">FALA.BR</div></a>
             </div>
 
             <section class="compras-dashboard">
-                <div class="compras-header">
-                    <h3>📊 Painel de Compras e Logística (Compras.gov.br)</h3>
-                </div>
-                
+                <div class="compras-header"><h3>📊 Painel de Compras e Logística</h3></div>
                 <div class="compras-grid">
                     <div class="compras-card">
-                        <h4>Consulta CATMAT (Estoque)</h4>
-                        <p>Busque códigos padronizados para o almoxarifado do ITPS.</p>
+                        <h4>Consulta CATMAT</h4>
                         <div class="search-box">
-                            <input type="text" id="catmat-input" placeholder="Ex: papel, caneta...">
+                            <input type="text" id="catmat-input" placeholder="Ex: papel...">
                             <button id="btn-catmat" onclick="buscarMaterial()">Buscar</button>
                         </div>
-                        <div id="aviso-cache-catmat" class="alerta-cache" style="display:none;"></div>
                         <ul id="catmat-results" class="results-list"></ul>
                     </div>
-
                     <div class="compras-card">
                         <h4>Últimos Editais (Lei 14.133)</h4>
-                        <p>Monitoramento automático de processos ativos.</p>
-                        <div id="aviso-cache-licitacoes" class="alerta-cache" style="display:none;"></div>
-                        <ul id="licitacoes-results" class="results-list">
-                            <li><div class="loader"></div> Carregando processos...</li>
-                        </ul>
+                        <ul id="licitacoes-results" class="results-list"><li><i>Aguardando dados...</i></li></ul>
                     </div>
-
                     <div class="compras-card">
-                        <h4>Radar ITPS (Diário Oficial)</h4>
-                        <p>Últimas publicações relacionadas ao Instituto.</p>
+                        <h4>Radar Diário Oficial</h4>
                         <ul id="diario-results" class="results-list">
-                            <li><div class="loader"></div> Raspando Diário Oficial...</li>
+                            <li><div class="loader"></div> Consultando IOSE em tempo real...</li>
                         </ul>
                     </div>
                 </div>
             </section>
-
         </main>
     </div>
-
     <script src="script.js"></script>
-
 </body>
 </html>
