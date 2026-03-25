@@ -105,10 +105,9 @@ async function carregarDiarioOficial() {
         lista.innerHTML = "<li>Erro ao carregar Radar IOSE.</li>"; 
     }
 }
-
 /**
  * 4. OUVIDORIA (FALA.BR)
- * Placeholder para futuras integrações via OAuth 2.0
+ * Consome os dados simulados (Mock) gerados pelo backend
  */
 async function carregarManifestacoesFalaBR() {
     const lista = document.getElementById('falabr-list');
@@ -119,7 +118,12 @@ async function carregarManifestacoesFalaBR() {
         const data = await response.json();
         
         if (data.resultado && data.resultado.length > 0) {
-            lista.innerHTML = "<li>Manifestações carregadas com sucesso.</li>";
+            lista.innerHTML = data.resultado.map(m => `
+                <li style="margin-bottom: 12px; border-bottom: 1px dashed #ccc; padding-bottom: 8px;">
+                    <strong style="color: #00285f;">Prot: ${m.protocolo}</strong><br>
+                    <span style="font-size: 13px; color: #444;">${m.assunto}</span><br>
+                    <span style="font-size: 11px; color: #009639; font-weight: bold;">Status: ${m.status}</span>
+                </li>`).join('');
         } else {
             lista.innerHTML = "<li>Sem pendências na ouvidoria.</li>";
         }

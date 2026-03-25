@@ -43,15 +43,14 @@
             <section class="compras-dashboard">
                 <div class="compras-header"><h3>📊 Painel de Compras e Logística</h3></div>
                 <div class="compras-grid">
-                    <div class="catmat-card">
-                        <h3>Consulta CATMAT</h3>
-                        <div style="display: flex; gap: 10px;">
-                            <input type="text" id="catmat-input" placeholder="Ex: papel..." style="flex: 1; padding: 8px;">
-        
-                            <button onclick="buscarMaterial()" style="background-color: #009639; color: white; padding: 8px 15px; border: none; cursor: pointer;">Buscar</button>
+                    <div class="compras-card">
+                        <h4>Consulta CATMAT</h4>
+                        <div class="search-box">
+                            <input type="text" id="catmat-input" placeholder="Ex: papel...">
+                            <button id="btn-catmat" onclick="buscarMaterial()">Buscar</button>
                         </div>
-                            <ul id="catmat-results" style="list-style: none; padding-left: 0; margin-top: 15px;"></ul>
-                        </div>
+                        <ul id="catmat-results" class="results-list"></ul>
+                    </div>
                     <div class="compras-card">
                         <h4>Últimos Editais (Lei 14.133)</h4>
                         <ul id="licitacoes-results" class="results-list"><li><i>Aguardando dados...</i></li></ul>
