@@ -21,49 +21,54 @@
         </div>
     </header>
 
-    <div class="main-container">
-        <aside class="sidebar">
-            <div class="notepad-header"><h3>Ouvidoria ITPS</h3></div>
-            <div class="notepad-content">
-                <div class="sidebar-section">
-                    <h4>📢 Fala.BR</h4>
-                    <ul id="falabr-list"><li><i>Carregando protocolos...</i></li></ul>
-                </div>
+    <div class="main-container" style="display: flex; gap: 30px; align-items: flex-start; max-width: 1600px; width: 95%; margin: 40px auto;">
+        
+        <aside class="sidebar" style="width: 320px; min-width: 320px;">
+            <div class="notepad-header" style="background-color: #009639; color: white;">
+                <h3 style="color: white;">📰 Radar Diário Oficial</h3>
+            </div>
+            <div class="notepad-content" style="padding: 15px;">
+                <ul id="diario-results" class="results-list" style="max-height: 700px; overflow-y: auto;">
+                    <li><div class="loader"></div> Consultando IOSE...</li>
+                </ul>
             </div>
         </aside>
 
-        <main class="content-area">
-            <div class="quick-access-grid">
-                <a href="http://expresso.se.gov.br/" target="_blank" class="btn-card"><img src="images/Expresso.png" alt="Expresso"></a>
-                <a href="https://igesp.sefaz.se.gov.br/" target="_blank" class="btn-card"><img src="images/i-gesp.png" alt="i-gesp"></a>
-                <a href="http://edoc.se.gov.br/" target="_blank" class="btn-card"><img src="images/E-doc Sergipe.png" alt="e-doc"></a>
-                <a href="https://falabr.cgu.gov.br/" target="_blank" class="btn-card"><div style="font-weight:bold; color:#003399;">FALA.BR</div></a>
-            </div>
-
-            <section class="compras-dashboard">
-                <div class="compras-header"><h3>📊 Painel de Compras e Logística</h3></div>
-                <div class="compras-grid">
-                    <div class="compras-card">
-                        <h4>Consulta CATMAT</h4>
-                        <div class="search-box">
-                            <input type="text" id="catmat-input" placeholder="Ex: papel...">
-                            <button id="btn-catmat" onclick="buscarMaterial()">Buscar</button>
+        <main class="content-area" style="flex: 1; min-width: 0;">
+            <section style="background: white; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 25px; overflow: hidden; box-shadow: 2px 2px 5px rgba(0,0,0,0.05);">
+                <div style="background-color: #00a0e1; color: white; padding: 12px 15px;">
+                    <h3 style="margin: 0; font-size: 16px;">📰 Últimas Notícias do ITPS</h3>
+                </div>
+                
+                <div style="position: relative; width: 100%; height: 350px; background: #00285f; overflow: hidden;">
+                    <div id="carrossel-esteira" style="display: flex; height: 100%; width: 100%; transition: transform 0.6s ease-in-out;">
+                        <div style="padding: 20px; color: white; width: 100%; text-align: center; margin-top: 50px;">
+                            <div class="loader"></div> Carregando portal...
                         </div>
-                        <ul id="catmat-results" class="results-list"></ul>
                     </div>
-                    <div class="compras-card">
-                        <h4>Últimos Editais (Lei 14.133)</h4>
-                        <ul id="licitacoes-results" class="results-list"><li><i>Aguardando dados...</i></li></ul>
-                    </div>
-                    <div class="compras-card">
-                        <h4>Radar Diário Oficial</h4>
-                        <ul id="diario-results" class="results-list">
-                            <li><div class="loader"></div> Consultando IOSE em tempo real...</li>
-                        </ul>
-                    </div>
+                    
+                    <button id="btn-prev-slide" style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: white; border: none; font-size: 20px; cursor: pointer; z-index: 20; padding: 10px 15px; border-radius: 5px; display: none;">&#10094;</button>
+                    <button id="btn-next-slide" style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: white; border: none; font-size: 20px; cursor: pointer; z-index: 20; padding: 10px 15px; border-radius: 5px; display: none;">&#10095;</button>
+
+                    <div id="carrossel-dots" style="position: absolute; bottom: 15px; left: 20px; display: flex; gap: 8px; z-index: 10;"></div>
                 </div>
             </section>
         </main>
+
+        <aside class="sidebar right-sidebar" style="width: 280px; min-width: 280px; border-radius: 8px; overflow: hidden; background: white; border: 1px solid #ddd; box-shadow: 2px 2px 5px rgba(0,0,0,0.05);">
+            <div style="background-color: #f4f4f4; padding: 12px; text-align: center; border-bottom: 1px solid #ddd;">
+                <h3 style="margin: 0; font-size: 14px; color: #333;">🔗 Acesso Rápido</h3>
+            </div>
+            <div style="padding: 15px 20px; display: flex; flex-direction: column; gap: 15px;">
+                <a href="http://expresso.se.gov.br/" target="_blank" class="btn-card" style="height: 80px; padding: 5px;"><img src="images/Expresso.png" alt="Expresso" style="width: 80%; object-fit: contain;"></a>
+                <a href="https://igesp.sefaz.se.gov.br/" target="_blank" class="btn-card" style="height: 80px; padding: 5px;"><img src="images/i-gesp.png" alt="i-gesp" style="width: 80%; object-fit: contain;"></a>
+                <a href="http://edoc.se.gov.br/" target="_blank" class="btn-card" style="height: 80px; padding: 5px;"><img src="images/E-doc Sergipe.png" alt="e-doc" style="width: 80%; object-fit: contain;"></a>
+                <a href="https://portal.licitanet.com.br/login" target="_blank" class="btn-card" style="height: 80px; padding: 5px;"><img src="images/Licitanet.png" alt="Licitanet" style="width: 46%; object-fit: contain;"></a>
+                
+                <a href="https://www.comprasnet.gov.br/seguro/loginPortal.asp" target="_blank" class="btn-card" style="height: 80px; padding: 5px;"><img src="images/logo-compras-gov-br.png" alt="Compras Gov" style="width: 90%; object-fit: contain;"></a>
+            </div>
+        </aside>
+
     </div>
     <script src="script.js"></script>
 </body>

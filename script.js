@@ -1,85 +1,102 @@
 const MEU_BACKEND_URL = "http://127.0.0.1:8000";
 
 window.onload = () => {
-    // Inicia o carregamento automático dos painéis ao abrir a página
-    carregarLicitacoesPNCP();
+    carregarNoticiasITPS();
     carregarDiarioOficial();
-    carregarManifestacoesFalaBR();
 };
 
 /**
- * 1. PAINEL DE LICITAÇÕES (PNCP)
- * Consome o scraping de Atas de Registro de Preços do ITPS
+ * 1. CARROSSEL DE NOTÍCIAS (API WORDPRESS ITPS)
  */
-async function carregarLicitacoesPNCP() {
-    const lista = document.getElementById('licitacoes-results');
-    if (!lista) return;
-
-    lista.innerHTML = "<li><div class='loader'></div> Sincronizando com PNCP...</li>";
+async function carregarNoticiasITPS() {
+    const esteira = document.getElementById('carrossel-esteira');
+    const dotsContainer = document.getElementById('carrossel-dots');
+    const btnPrev = document.getElementById('btn-prev-slide');
+    const btnNext = document.getElementById('btn-next-slide');
     
+    if (!esteira) return;
+
     try {
-        const response = await fetch(`${MEU_BACKEND_URL}/api/licitacoes`);
+        const response = await fetch(`${MEU_BACKEND_URL}/api/noticias`);
         const data = await response.json();
         
         if (data.resultado && data.resultado.length > 0) {
-            // Renderiza cada ata encontrada com o link direto extraído
-            lista.innerHTML = data.resultado.map(p => `
-                <li class="result-item" style="margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 8px;">
-                    <strong>🏛️ ${p.orgao}</strong><br>
-                    <small>${p.objeto}</small><br>
-                    <a href="${p.link}" target="_blank" style="color:#003399; font-size:12px; font-weight:bold; text-decoration:underline;">
-                        Ver detalhes no PNCP
+            let htmlSlider = '';
+            let htmlDots = '';
+            
+            data.resultado.forEach((n, index) => {
+                htmlSlider += `
+                    <a href="${n.link}" target="_blank" style="min-width: 100%; height: 100%; position: relative; display: block; text-decoration: none;">
+                        <img src="${n.imagem}" alt="Notícia" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div style="position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.7), transparent); padding: 50px 20px 30px 20px; box-sizing: border-box;">
+                            <h2 style="color: white; margin: 0 0 8px 0; font-size: 24px; font-family: Arial, sans-serif; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); line-height: 1.3;">${n.titulo}</h2>
+                            <span style="color: #ddd; font-size: 14px; font-weight: bold; border-bottom: 2px solid #ff7a59; padding-bottom: 4px;">${n.data}</span>
+                        </div>
                     </a>
-                </li>`).join('');
+                `;
+                htmlDots += `<div class="dot-btn" data-index="${index}" style="width: 12px; height: 12px; border-radius: 50%; background-color: ${index === 0 ? 'white' : 'rgba(255,255,255,0.4)'}; cursor: pointer; transition: 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.5);"></div>`;
+            });
+            
+            esteira.innerHTML = htmlSlider;
+            if(dotsContainer) dotsContainer.innerHTML = htmlDots;
+            
+            if (data.resultado.length > 1) {
+                btnPrev.style.display = 'block';
+                btnNext.style.display = 'block';
+            }
+
+            let slideAtual = 0;
+            const totalSlides = data.resultado.length;
+            let autoPlayInterval;
+            
+            function atualizarCarrossel() {
+                esteira.style.transform = `translateX(-${slideAtual * 100}%)`;
+                if(dotsContainer) {
+                    Array.from(dotsContainer.children).forEach((dot, idx) => {
+                        dot.style.backgroundColor = idx === slideAtual ? 'white' : 'rgba(255,255,255,0.4)';
+                    });
+                }
+            }
+
+            function proximoSlide() {
+                slideAtual = (slideAtual + 1) % totalSlides;
+                atualizarCarrossel();
+            }
+
+            function slideAnterior() {
+                slideAtual = (slideAtual - 1 + totalSlides) % totalSlides;
+                atualizarCarrossel();
+            }
+
+            function iniciarAutoPlay() {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = setInterval(proximoSlide, 6000); 
+            }
+
+            btnNext.onclick = () => { proximoSlide(); iniciarAutoPlay(); };
+            btnPrev.onclick = () => { slideAnterior(); iniciarAutoPlay(); };
+            
+            document.querySelectorAll('.dot-btn').forEach(dot => {
+                dot.onclick = (e) => {
+                    slideAtual = parseInt(e.target.getAttribute('data-index'));
+                    atualizarCarrossel();
+                    iniciarAutoPlay();
+                };
+            });
+
+            iniciarAutoPlay();
+
         } else {
-            lista.innerHTML = "<li>Nenhuma ata recente encontrada no PNCP.</li>";
+            esteira.innerHTML = "<div style='width: 100%; text-align: center; color: white; padding-top: 50px;'>Nenhuma notícia recente encontrada.</div>";
         }
     } catch (e) { 
-        console.error("Erro PNCP:", e);
-        lista.innerHTML = "<li>Erro ao conectar com o serviço de licitações.</li>"; 
+        console.error("Erro Notícias:", e);
+        esteira.innerHTML = "<div style='width: 100%; text-align: center; color: #ffcccc; padding-top: 50px;'>Erro ao carregar o feed de notícias do ITPS.</div>"; 
     }
 }
 
 /**
- * 2. CONSULTA DE MATERIAIS (CATMAT)
- * Pesquisa no catálogo oficial SIASG conforme o termo digitado
- */
-async function buscarMaterial() {
-    const input = document.getElementById('catmat-input');
-    const lista = document.getElementById('catmat-results');
-    if (!input || !lista) return;
-
-    const termo = input.value.trim();
-    if (!termo) {
-        alert("Por favor, digite um termo para busca.");
-        return;
-    }
-    
-    lista.innerHTML = "<li><div class='loader'></div> Procurando no CATMAT...</li>";
-    
-    try {
-        const response = await fetch(`${MEU_BACKEND_URL}/api/materiais?termo=${encodeURIComponent(termo)}`);
-        const data = await response.json();
-        
-        if (data.resultado && data.resultado.length > 0) {
-            // Exibe o código e a descrição retornados pela API de compras
-            lista.innerHTML = data.resultado.map(m => `
-                <li class="result-item">
-                    <strong>Cód: ${m.codigoItem}</strong><br>
-                    <span>${m.descricaoItem}</span>
-                </li>`).join('');
-        } else { 
-            lista.innerHTML = "<li>Nenhum material encontrado para este termo.</li>"; 
-        }
-    } catch (e) { 
-        console.error("Erro CATMAT:", e);
-        lista.innerHTML = "<li>Erro na busca de materiais.</li>"; 
-    }
-}
-
-/**
- * 3. RADAR DIÁRIO OFICIAL (IOSE)
- * Consome o scraping do Diário Oficial de Sergipe
+ * 2. RADAR DIÁRIO OFICIAL (IOSE)
  */
 async function carregarDiarioOficial() {
     const lista = document.getElementById('diario-results');
@@ -91,9 +108,9 @@ async function carregarDiarioOficial() {
         
         if (data.resultado && data.resultado.length > 0) {
             lista.innerHTML = data.resultado.map(n => `
-                <li class="result-item" style="border-left: 3px solid #009639; padding-left:10px; margin-bottom:10px;">
-                    <small>🗓️ ${n.data}</small><br>
-                    <a href="${n.link}" target="_blank" style="color:#003399; font-weight:bold; text-decoration:none;">
+                <li class="result-item" style="border-left: 4px solid #009639; padding-left:10px; margin-bottom:12px;">
+                    <small style="color: #666; font-weight: bold;">🗓️ ${n.data}</small><br>
+                    <a href="${n.link}" target="_blank" style="color:#003399; font-weight:bold; text-decoration:none; font-size: 13px; display: block; margin-top: 2px;">
                         ${n.titulo}
                     </a>
                 </li>`).join('');
@@ -103,31 +120,5 @@ async function carregarDiarioOficial() {
     } catch (e) { 
         console.error("Erro IOSE:", e);
         lista.innerHTML = "<li>Erro ao carregar Radar IOSE.</li>"; 
-    }
-}
-/**
- * 4. OUVIDORIA (FALA.BR)
- * Consome os dados simulados (Mock) gerados pelo backend
- */
-async function carregarManifestacoesFalaBR() {
-    const lista = document.getElementById('falabr-list');
-    if (!lista) return;
-
-    try {
-        const response = await fetch(`${MEU_BACKEND_URL}/api/falabr/manifestacoes`);
-        const data = await response.json();
-        
-        if (data.resultado && data.resultado.length > 0) {
-            lista.innerHTML = data.resultado.map(m => `
-                <li style="margin-bottom: 12px; border-bottom: 1px dashed #ccc; padding-bottom: 8px;">
-                    <strong style="color: #00285f;">Prot: ${m.protocolo}</strong><br>
-                    <span style="font-size: 13px; color: #444;">${m.assunto}</span><br>
-                    <span style="font-size: 11px; color: #009639; font-weight: bold;">Status: ${m.status}</span>
-                </li>`).join('');
-        } else {
-            lista.innerHTML = "<li>Sem pendências na ouvidoria.</li>";
-        }
-    } catch (e) { 
-        lista.innerHTML = "<li>Ouvidoria offline.</li>"; 
     }
 }
