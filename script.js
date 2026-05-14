@@ -1,4 +1,4 @@
-const MEU_BACKEND_URL = "http://127.0.0.1:8000";
+const MEU_BACKEND_URL = "http://172.23.6.103:8000";
 
 window.onload = () => {
     carregarNoticiasITPS();
