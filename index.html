@@ -8,12 +8,16 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div vw class="enabled">
+    <div vw class="enabled" style="z-index: 999999 !important;">
         <div vw-access-button class="active"></div>
         <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
     </div>
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-    <script> new window.VLibras.Widget('https://vlibras.gov.br/app'); </script>
+    <script> 
+        document.addEventListener("DOMContentLoaded", function() {
+            new window.VLibras.Widget('https://vlibras.gov.br/app'); 
+        });
+    </script>
 
     <header>
         <div class="logo-container">
@@ -21,6 +25,15 @@
         </div>
     </header>
 
+    <div style="background-color: white; padding: 12px 20px; border-bottom: 1px solid #ddd; margin-bottom: 30px;">
+        <div style="max-width: 1600px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: center;">
+            
+            <a href="contatos.html" style="color: #333; text-decoration: none; font-weight: bold; font-size: 16px; transition: color 0.2s;" onmouseover="this.style.color='#009639'" onmouseout="this.style.color='#333'">
+                Contatos
+            </a>
+            
+        </div>
+    </div>
     <div class="main-container" style="display: flex; gap: 30px; align-items: flex-start; max-width: 1600px; width: 95%; margin: 40px auto;">
         
         <aside class="sidebar" style="width: 320px; min-width: 320px;">
