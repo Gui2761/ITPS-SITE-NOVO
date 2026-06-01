@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  frontend-itps:
+    build: .
+    container_name: frontend-itps
+    ports:
+      - "80:80"
+    restart: unless-stopped
