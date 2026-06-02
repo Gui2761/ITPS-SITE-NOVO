@@ -1,92 +1,133 @@
-# 📘 Manual Unificado dos Sistemas ITPS
-*Este manual descreve todas as funcionalidades, telas, permissões e fluxos operacionais dos três sistemas integrados da Intranet do ITPS: **Folha (RH)**, **PCA (Plano de Contratações Anual)** e **Contratos**.*
+# 🏛️ MANUAL OPERACIONAL UNIFICADO DOS SISTEMAS DA INTRANET — ITPS
+
+Este manual descreve detalhadamente a arquitetura, telas, permissões de acesso, fluxos de trabalho e particularidades técnicas do **Portal da Intranet do ITPS** e de suas três principais sub-aplicações: **Gestão de Contratos**, **PCA (Plano de Contratações Anual)** e **Folha de Pagamento (RH)**.
 
 ---
 
-## ⛅ 1. Portal e Intranet (Mural de Avisos & Clima)
-O Portal da Intranet do ITPS funciona como a porta de entrada para os servidores, centralizando o acesso rápido aos sistemas internos e públicos.
+## 💻 1. Portal e Intranet Central (Mural & Clima)
 
-### ⛅ Widget de Clima (Tempo Real)
-- **Localização**: Canto superior direito do cabeçalho azul institucional.
-- **Funcionamento**: Consulta automaticamente a API pública *Open-Meteo* para obter o clima em Aracaju/SE (`-10.9111, -37.0717`).
-- **Exibição**: Apresenta a temperatura em tempo real e um ícone dinâmico baseado na condição do tempo (☀️ Sol, ⛅ Nublado, 🌧️ Chuva, ⛈️ Tempestade).
+O portal principal da Intranet do ITPS funciona como a interface de entrada centralizada para todos os servidores públicos do instituto, fornecendo acesso rápido aos principais portais governamentais do estado de Sergipe (como Expresso, i-gesp, SEI Sergipe, e-DOC Sergipe, Licitanet e Compras.gov.br), além dos três sistemas internos do ITPS.
+
+### ⛅ Widget de Clima em Tempo Real (Aracaju)
+- **Objetivo**: Fornecer informações climáticas atualizadas de Aracaju/SE diretamente no topo da página.
+- **Funcionamento Técnico**:
+  - Utiliza uma requisição assíncrona (`fetch`) no script Javascript para a API pública gratuita **Open-Meteo**.
+  - **Coordenadas Utilizadas**: Latitude `-10.9111`, Longitude `-37.0717` (exatas para Aracaju/SE).
+  - **Mapeamento de Condições Climáticas**: Traduz os códigos meteorológicos (*WMO Weather Interpretation Codes*) recebidos do backend da API em emojis e descrições legíveis em português:
+    - `0` ➔ ☀️ Céu Limpo
+    - `1, 2, 3` ➔ ⛅ Parcialmente Nublado
+    - `45, 48` ➔ 🌫️ Nevoeiro
+    - `51, 53, 55, 56, 57` ➔ 🌦️ Chuvisco
+    - `61, 63, 65` ➔ 🌧️ Chuva Moderada / Forte
+    - `71, 73, 75, 77` ➔ ❄️ Neve / Granizo
+    - `80, 81, 82` ➔ 🌧️ Pancadas de Chuva
+    - `95, 96, 99` ➔ ⛈️ Tempestade com Raios
+  - **Fallback**: Caso a API fique indisponível, o widget exibe amigavelmente `--°C` sem quebrar o layout do Portal.
 
 ### 📌 Mural de Avisos Dinâmico
-- **Localização**: Coluna lateral direita da página inicial.
-- **Características**: Layout moderno em *glassmorphism* com cards que possuem glow colorido dinâmico de acordo com a gravidade do aviso:
-  - 🟢 **Geral** (Glow verde sutil)
-  - 🔵 **Informativo** (Glow azul de atenção intermediária)
-  - 🔴 **Crítico / Urgente** (Glow vermelho pulsante para alertas graves)
+O Mural de Avisos é um painel altamente interativo baseado em *glassmorphism* que permite à equipe de TI e Recursos Humanos publicar comunicados importantes.
+- **Estrutura Visual e Níveis de Alerta**:
+  - Cada card de aviso possui uma borda e sombra com efeito *glow* neon baseada em sua prioridade:
+    1. 🟢 **Geral** (Verde sutil): Comunicados rotineiros, avisos gerais e parabéns.
+    2. 🔵 **Informativo** (Azul moderado): Prazos de entrega de documentos, lembretes de recadastramento ou avisos de manutenção programada.
+    3. 🔴 **Crítico / Urgente** (Vermelho pulsante): Avisos imediatos (por exemplo, interrupção de energia, instabilidades na rede ou prazos cruciais expirando hoje). Inclui uma animação de pulsação na borda (`pulse-glow-urgent`) para capturar a atenção imediata.
+- **Persistência de Dados**:
+  - Todos os avisos são persistidos no servidor em um arquivo chamado `avisos.json` (localizado no backend FastAPI). O backend expõe uma API REST:
+    - `GET /api/avisos` ➔ Retorna a lista de avisos ativos ordenados por data ou prioridade.
+    - `POST /api/avisos` ➔ Adiciona um novo aviso no arquivo.
+    - `DELETE /api/avisos/{id}` ➔ Remove um aviso ativo permanentemente do JSON.
 - **Painel Administrativo Secreto**:
-  - Acessado clicando no ícone de engrenagem (⚙️) no cabeçalho do mural.
-  - Exige a inserção do **Master Code do ITPS** (`itps123`).
-  - Permite criar novos avisos (Título, Conteúdo, Prioridade) e excluir qualquer aviso ativo através do botão de lixeira (🗑️).
+  - Acessado pelo ícone de engrenagem (⚙️) no cabeçalho do mural.
+  - Para abrir a interface de edição, exige-se a inserção do **Master Code** (`itps123`).
+  - Uma vez validado, o modal exibe um formulário simplificado para cadastrar novos avisos (Título, Conteúdo, Prioridade) e a lista de avisos ativos acompanhados de um botão de lixeira (🗑️) para remoção instantânea.
 
 ---
 
-## 📑 2. Sistema de Contratos (Gestão de Contratos)
-O sistema de Contratos do ITPS gerencia todos os contratos administrativos, termos aditivos, vigências e valores.
+## 📑 2. Sistema de Gestão de Contratos
 
-### Principais Telas e Funcionalidades:
-1. **Tela de Login**:
-   - Autenticação de usuários.
-   - Funcionalidade de **"Lembrar Login"** totalmente otimizada (sem travamento de cache de tela).
-2. **Dashboard de Contratos**:
-   - Exibição de cards coloridos com o resumo financeiro dos contratos ativos.
-   - Filtros dinâmicos por empresa, ano, modalidade de contratação ou status de vigência.
-3. **Listagem e Cadastro de Contratos**:
-   - Visualização detalhada dos dados de cada contrato (Valor Total, Valor Executado, Fiscal, Gestor, Prazo).
-   - Inclusão e edição de novos contratos com upload de anexos e digitalização.
-4. **Alertas de Vigência**:
-   - Alertas visuais automáticos em contratos prestes a vencer (30, 60 ou 90 dias) para facilitar renovações ou novos processos licitatórios.
+Desenvolvido para automatizar o controle e fiscalização de todos os convênios, contratos e parcerias firmadas pelo ITPS.
+
+### Principais Telas e Fluxos Operacionais:
+1. **Tela de Autenticação (Login)**:
+   - Acesso seguro para fiscais e gestores de contrato.
+   - **Correção Histórica de Confiabilidade**: O recurso "Lembrar Login" foi otimizado removendo o armazenamento síncrono local que causava o congelamento da interface no carregamento web de produção do Flutter. Agora utiliza uma estrutura fluida de autenticação baseada em tokens.
+2. **Painel Geral (Dashboard BI)**:
+   - Exibição de indicadores consolidados de contratos (Total de Contratos Ativos, Contratos a Vencer, Total de Recursos Empenhados vs. Executados).
+3. **Ficha Cadastral do Contrato**:
+   - Registro de informações cruciais:
+     - Empresa Contratada e CNPJ.
+     - Processo Administrativo de Licitação e Modalidade (Ex: Pregão Eletrônico, Dispensa de Licitação).
+     - Nome completo e matrícula do **Fiscal do Contrato** e do **Gestor do Contrato**.
+     - Vigência (Data de Início e Data de Término).
+     - Valores (Valor Total Contratado, Saldo Restante, Parcelas Pagas).
+4. **Sistema Automático de Alertas de Prazo**:
+   - Notificações por e-mail e em destaque visual na cor amarela quando o contrato entra em "Período Crítico de Renovação" (menos de 90 dias para expirar), permitindo à TI e Administração planejar os Termos Aditivos sem interrupção de serviços essenciais.
 
 ---
 
 ## 📊 3. Sistema do PCA (Plano de Contratações Anual)
-O PCA planeja as aquisições e contratações do órgão para o ano subsequente, organizando demandas de bens, serviços e insumos.
 
-### Níveis de Acesso e Perfis de Usuário:
-1. **Administrador (Admin)**:
-   - Controle total do sistema.
-   - Pode gerenciar operadores, prazos, realizar o bloqueio global do sistema e conceder liberações individuais.
-2. **Operador (Operator)**:
-   - Lança, edita e remove itens de planejamento para o seu respectivo setor.
-   - Pode finalizar seu planejamento individual quando concluir o lançamento de suas demandas.
-3. **Visualizador (Viewer)**:
-   - Acesso de leitura.
-   - **Restrição**: Não visualiza o botão de **"Finalizar Planejamento"**.
-   - **Permissão**: Pode visualizar completamente o **Dashboard Geral BI** do PCA.
+O PCA é o principal sistema utilizado para consolidar as demandas de aquisições de todos os setores do ITPS para o ano fiscal seguinte, garantindo conformidade com a nova Lei de Licitações (Lei nº 14.133/2021).
 
-### Tela de Gestão de Pessoal e Estados Operacionais (Controle do Administrador):
-Na tela de Gestão de Pessoal, o Admin controla o status de cada operador com base nas datas limite do sistema, no status de conclusão do operador e na Liberação Individual:
+### Fluxo de Trabalho Geral:
+```mermaid
+graph TD
+    A[Abertura do Período do PCA] --> B[Operadores cadastram demandas por setor]
+    B --> C{Concluído?}
+    C -- Sim --> D[Operador clica em Finalizar Planejamento]
+    C -- Não (No Prazo) --> B
+    C -- Não (Prazo Expirou / Bloqueio Global) --> E[Acesso Bloqueado para o Operador]
+    E --> F{Admin concede Liberação Individual?}
+    F -- Sim --> G[Operador edita mesmo com bloqueio ativo]
+    F -- Não --> E
+    D --> H[Admin homologa e exporta o PCA unificado]
+```
 
-- **Terminou (Bloqueado)**: O operador finalizou formalmente o seu planejamento. Ele não pode fazer mais alterações, e seu status é exibido claramente.
-- **Liberado (Individual)**: Mesmo que o sistema esteja sob **Bloqueio Global** (ou com prazo de vigência expirado), o Admin concedeu uma liberação individual específica para este operador. O operador pode continuar cadastrando ou editando seus itens.
-- **Bloqueado (Prazo Expirado)**: O prazo limite global configurado expirou, impedindo o operador de editar, exceto se receber uma Liberação Individual.
-- **Em Aberto (Liberado)**: O operador ainda está dentro do prazo vigente e pode lançar suas demandas livremente.
+### Perfis de Acesso e Permissões Detalhadas:
 
-### Ações Administrativas Específicas:
-- **Ícone de Chave na Listagem**: O Admin pode clicar diretamente no ícone de chave de um operador na listagem para conceder ou revogar a Liberação Individual instantaneamente.
-- **Switch no Diálogo de Edição**: Ao editar um usuário, o Admin pode marcar ou desmarcar a flag de "Liberação Individual" no modal do formulário de usuário.
+| Perfil | Permissões no Sistema | Restrições |
+| :--- | :--- | :--- |
+| **Administrador (Admin)** | Acesso total. Gerencia operadores, altera prazos de validade global, realiza bloqueios do sistema, concede liberações individuais e exporta relatórios unificados. | Nenhuma. |
+| **Operador (Operator)** | Cadastra, edita e remove itens de planejamento associados ao seu próprio setor (demanda de bens, insumos laboratoriais, etc.). Conclui o planejamento individualmente. | Bloqueado para alterar itens de outros setores ou acessar a tela de gestão de usuários. |
+| **Visualizador (Viewer)** | Acesso completo à leitura do sistema, exportações básicas e ao **Dashboard Geral BI**. | **Não visualiza** o botão "Finalizar Planejamento" e não pode criar ou editar registros. |
+
+### Tela de Gestão de Pessoal (Controle Administrativo de Status)
+A tela de controle administrativo exibe os operadores e calcula dinamicamente o status com base em múltiplas regras de negócios. 
+
+#### Matriz de Estados de Conclusão e Bloqueio:
+- **Terminou (Bloqueado)**:
+  - *Condição*: O operador clicou voluntariamente no botão "Finalizar Planejamento".
+  - *Visualização*: Exibido com um badge cinza/verde discreto indicando que o processo daquele setor foi concluído. As edições para este operador ficam travadas para segurança.
+- **Liberado (Individual)**:
+  - *Condição*: O Admin habilitou a flag `individual_release = true` especificamente para este usuário.
+  - *Visualização*: Destacado com uma cor diferenciada (Laranja/Amarelo). **Esta regra é absoluta**: mesmo que o prazo global do PCA tenha expirado ou um Bloqueio Global esteja ativo, este operador específico retém poder total de edição.
+- **Bloqueado (Prazo Expirado)**:
+  - *Condição*: A data limite configurada pelo Admin expirou ou o bloqueio global está ativo, e o operador ainda não havia finalizado.
+  - *Visualização*: Badge vermelho de alerta. O operador é impedido de realizar qualquer inserção ou modificação de itens.
+- **Em Aberto (Liberado)**:
+  - *Condição*: O sistema está dentro do prazo global ativo, o bloqueio global está desligado e o operador ainda não finalizou seu planejamento.
+  - *Visualização*: Badge verde indicando fluxo de edição livre.
+
+#### Mecanismos de Liberação do Administrador:
+1. **Atalho por Ícone de Chave**: Na listagem de operadores da Tela de Gestão de Pessoal, existe um ícone de chave de segurança ao lado de cada registro. Clicar nele inverte o status de liberação individual instantaneamente.
+2. **Switch no Formulário de Edição**: Ao clicar em "Editar Usuário", o modal exibe um interruptor switch com o rótulo **"Liberação Individual"**, permitindo definir o status com precisão.
 
 ---
 
 ## 💵 4. Sistema de Folha de Pagamento (RH)
-O sistema de Folha gerencia os vencimentos, descontos, dados cadastrais e o processamento de pagamentos dos servidores do ITPS.
 
-### Principais Telas e Funcionalidades:
-1. **Painel Geral de RH**:
-   - Visão estatística de funcionários ativos, terceirizados, inativos e total gasto na folha mensal.
-2. **Cadastro e Ficha de Servidores**:
-   - Registro de informações funcionais, cargo, lotação, histórico de férias, licenças e progressões na carreira.
-3. **Cálculo da Folha de Pagamento**:
-   - Processamento automático de proventos e descontos (previdência, imposto de renda, consignações, faltas).
-   - Geração automática de relatórios de fechamento mensal.
-4. **Emissão de Contracheque Online**:
-   - Portal do servidor para consulta e download seguro dos holerites mensais e comprovantes de rendimento anual (Informes de Rendimentos).
+O sistema de processamento de folha de pagamento atende as necessidades do setor de Recursos Humanos e Departamento Pessoal do ITPS.
 
----
-
-## 🔒 Regras de Segurança Gerais
-- O código administrativo geral para o mural da intranet é **`itps123`**.
-- Os acessos aos sistemas **PCA** e **Contratos** dependem das credenciais devidamente registradas nos respectivos bancos de dados gerenciados pelo time de TI do ITPS.
+### Principais Funcionalidades:
+1. **Módulo de Cadastro Geral de Funcionários**:
+   - Ficha digitalizada de servidores concursados, comissionados, requisitados e prestadores de serviços terceirizados.
+   - Histórico completo de movimentações de pessoal (férias gozadas e a gozar, licenças médicas, licenças prêmio, progressões horizontais/verticais de carreira).
+2. **Cálculo de Proventos e Descontos**:
+   - Parametrização dinâmica das tabelas de alíquotas (INSS, Ipesaúde, Imposto de Renda Retido na Fonte - IRRF).
+   - Cálculo automatizado de adicionais por tempo de serviço (triênios, anuênios), adicional de insalubridade, horas extras e gratificações de representação.
+   - Lançamento automatizado de descontos de empréstimos consignados homologados.
+3. **Portal de Autoatendimento do Servidor**:
+   - Consulta restrita e segura ao histórico de contracheques mensais (emissão de PDF assinado digitalmente).
+   - Emissão anual simplificada do **Comprovante de Rendimentos Pagos e Retidos** (informe de rendimentos para declaração do Imposto de Renda da Pessoa Física - IRPF).
+4. **Relatórios Gerenciais e de Auditoria**:
+   - Geração de folhas consolidadas para envio e integração com o sistema do Tribunal de Contas do Estado (TCE-SE) e Secretaria da Fazenda (SEFAZ-SE).
