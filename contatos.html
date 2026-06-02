@@ -3,125 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contatos e Ramais - ITPS</title>
+    <title>Contatos e Ramais - Portal ITPS</title>
     <link rel="icon" type="image/png" href="images/Itpss.png">
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .search-container { text-align: center; margin: 20px 0 40px 0; }
-        .search-input { width: 60%; padding: 15px; font-size: 16px; border: 2px solid #ddd; border-radius: 8px; outline: none; transition: border-color 0.3s; }
-        .search-input:focus { border-color: #009639; }
-        .dept-title { color: #00285f; border-bottom: 2px solid #009639; padding-bottom: 5px; margin-top: 40px; }
-        .contacts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
-        .contact-card { background: white; border: 1px solid #eee; padding: 20px; border-radius: 8px; box-shadow: 2px 2px 8px rgba(0,0,0,0.05); transition: transform 0.2s; border-left: 5px solid #00a0e1; }
-        .contact-card:hover { transform: translateY(-3px); box-shadow: 2px 5px 12px rgba(0,0,0,0.1); }
-        .contact-card h4 { margin: 0 0 10px 0; color: #333; font-size: 16px; }
-        .contact-card p { margin: 5px 0; font-size: 14px; color: #555; }
-        .contact-card .names { font-weight: bold; color: #00285f; margin-bottom: 12px; }
-        .contact-card .info { display: flex; align-items: center; gap: 8px; }
-        .back-btn { display: inline-block; margin-bottom: 20px; color: #00285f; text-decoration: none; font-weight: bold; }
-        .back-btn:hover { text-decoration: underline; }
-    </style>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3.1">
 </head>
-<body style="background-color: #f4f6f9;">
+<body>
 
+    <!-- Header Principal (Consistente com a Home) -->
     <header>
-        <div class="logo-container">
-            <img src="images/Itps.png" alt="Instituto Tecnológico e de Pesquisas do Estado de Sergipe">
+        <div class="header-inner">
+            <div class="logo-container">
+                <img src="images/Itps.png" alt="Instituto Tecnológico e de Pesquisas do Estado de Sergipe">
+            </div>
+            
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="contatos.html" class="active">Contatos e Ramais</a>
+            </nav>
         </div>
     </header>
 
-    <div style="max-width: 1400px; margin: 40px auto; padding: 0 20px;">
-        <a href="index.html" class="back-btn">⬅ Voltar para a Intranet</a>
+    <div class="contatos-container">
         
-        <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-            <h1 style="color: #00285f; text-align: center; margin-top: 0;">Lista de Ramais e Contatos</h1>
-            
-            <div class="search-container">
-                <input type="text" id="searchInput" class="search-input" placeholder="🔍 Digite um nome, setor, ramal ou email para buscar...">
-            </div>
+        <a href="index.html" class="back-btn animate-in">
+            <span>←</span> Voltar para a Intranet
+        </a>
+        
+        <div class="contatos-hero animate-in animate-delay-1">
+            <h1>Lista de Ramais e Contatos</h1>
+            <p>Encontre rapidamente os telefones, e-mails e responsáveis de cada setor do ITPS.</p>
+        </div>
 
+        <div class="search-wrapper animate-in animate-delay-1">
+            <input type="text" id="searchInput" class="search-input" placeholder="Digite um nome, setor, ramal ou email para buscar...">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <div class="animate-in animate-delay-2">
             <h2 class="dept-title">Presidência</h2>
             <div class="contacts-grid">
-                <div class="contact-card"><h4>Presidente</h4><p class="names">Kaká Andrade</p><p class="info">📞 (79) 3198-8801</p><p class="info">✉️ gpresi@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Chefe de Gabinete – GPRESI</h4><p class="names">Márcia Gabriela</p><p class="info">📞 (79) 3198-8801</p><p class="info">✉️ gpresi@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Secretária do Presidente – GPRESI</h4><p class="names">Ana Carolina</p><p class="info">📞 (79) 3198-8801</p><p class="info">✉️ gpresi@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Motorista Presidência</h4><p class="names">José Carlos Bezerra</p><p class="info">📞 (79) 3198-8801</p><p class="info">✉️ gpresi@itps.se.gov.br</p></div>
+                <div class="contact-card"><h4>Presidente</h4><p class="names">Kaká Andrade</p><div class="info">📞 (79) 3198-8801</div><div class="info">✉️ gpresi@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Chefe de Gabinete – GPRESI</h4><p class="names">Márcia Gabriela</p><div class="info">📞 (79) 3198-8801</div><div class="info">✉️ gpresi@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Secretária do Presidente – GPRESI</h4><p class="names">Ana Carolina</p><div class="info">📞 (79) 3198-8801</div><div class="info">✉️ gpresi@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Motorista Presidência</h4><p class="names">José Carlos Bezerra</p><div class="info">📞 (79) 3198-8801</div><div class="info">✉️ gpresi@itps.se.gov.br</div></div>
             </div>
 
             <h2 class="dept-title">Serviço de Atendimento ao Cliente</h2>
             <div class="contacts-grid">
-                <div class="contact-card"><h4>Serviço de Atendimento ao Cliente – SAC</h4><p class="names">João Trivan, José Luiz Santos, Sônia Maria Soares</p><p class="info">📞 (79) 3198-8811</p><p class="info">✉️ sac@itps.se.gov.br</p></div>
+                <div class="contact-card"><h4>Serviço de Atendimento ao Cliente – SAC</h4><p class="names">João Trivan, José Luiz Santos, Sônia Maria Soares</p><div class="info">📞 (79) 3198-8811</div><div class="info">✉️ sac@itps.se.gov.br</div></div>
             </div>
 
             <h2 class="dept-title">DIRAF/DITEC</h2>
             <div class="contacts-grid">
-                <div class="contact-card"><h4>Diretor Adm. e Finan. – DIRAF</h4><p class="names">Luiz Mário</p><p class="info">📞 3198-8802</p><p class="info">✉️ diraf@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Secretária da DIRAF</h4><p class="names">Grace Cristina</p><p class="info">📞 3198-8805</p><p class="info">✉️ diraf@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Procuradoria Jurídica – PROJUR</h4><p class="names">André M., Bárbara S., Gabriela G., Maria L., Manoel L., Marcela C., Raimundo de S.</p><p class="info">📞 3198-8827</p><p class="info">✉️ projur@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Assessoria Geral de Planejamento – AGEPLAN</h4><p class="names">Itamar Sandes</p><p class="info">📞 3198-8804</p><p class="info">✉️ ageplan@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Assessoria de Comunicação – ASCOM</h4><p class="names">Eliene Andrade, Alan Gabriel Ribeiro, José Lima</p><p class="info">📞 3198-8821</p><p class="info">✉️ itps.ascom@gmail.com</p></div>
+                <div class="contact-card"><h4>Diretor Adm. e Finan. – DIRAF</h4><p class="names">Luiz Mário</p><div class="info">📞 3198-8802</div><div class="info">✉️ diraf@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Secretária da DIRAF</h4><p class="names">Grace Cristina</p><div class="info">📞 3198-8805</div><div class="info">✉️ diraf@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Procuradoria Jurídica – PROJUR</h4><p class="names">André M., Bárbara S., Gabriela G., Maria L., Manoel L., Marcela C., Raimundo de S.</p><div class="info">📞 3198-8827</div><div class="info">✉️ projur@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Assessoria Geral de Planejamento – AGEPLAN</h4><p class="names">Itamar Sandes</p><div class="info">📞 3198-8804</div><div class="info">✉️ ageplan@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Assessoria de Comunicação – ASCOM</h4><p class="names">Eliene Andrade, Alan Gabriel Ribeiro, José Lima</p><div class="info">📞 3198-8821</div><div class="info">✉️ itps.ascom@gmail.com</div></div>
             </div>
 
             <h2 class="dept-title">Gerências</h2>
             <div class="contacts-grid">
-                <div class="contact-card"><h4>Gerência de Projetos e Convênios – GEPROCON</h4><p class="names">Ana Carolina Cardoso, Gleize Kelly Sobral Sousa</p><p class="info">📞 3198-8812</p><p class="info">✉️ geprocon@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Gerência de Informática – GEINFORM</h4><p class="names">Eduardo José, Glauber Andrade</p><p class="info">📞 3198-8830</p><p class="info">✉️ geinform@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Gerência de Contabilidade e Finanças – GECONF</h4><p class="names">Anny Karolinny, Gustavo Araújo, Irene Alves, Natali Leite</p><p class="info">📞 3198-8807</p><p class="info">✉️ geconf@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Gerência de R. Humanos – GERH</h4><p class="names">Cristina Batista, Gláucia Maria, Carlos André</p><p class="info">📞 3198-8809</p><p class="info">✉️ gerh@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Coord. de Administração de Pessoal – COAPE</h4><p class="names">Rerisson Andrade, Maria Angélica</p><p class="info">📞 3198-8810</p><p class="info">✉️ coape@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Gerência de Apoio Administrativo – GEAAD</h4><p class="names">Leonardo Santos, Maianne Mirelle, Rejane de Jesus, Zelia Amaro</p><p class="info">📞 3198-8845</p><p class="info">✉️ geaad@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Almoxarifado – GEAAD</h4><p class="names">José Augusto Goes</p><p class="info">📞 3198-8845</p><p class="info">✉️ geaad@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Coord. de Serviços Gerais – COSERGER</h4><p class="names">Anderson Breno, Lívia Felix, Kleverton Carlos, Maria Lúcia, Risoleta da Silva</p><p class="info">📞 3198-8820</p><p class="info">✉️ coseger@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Coord. de Transporte – COTRANSP</h4><p class="names">Elvis Cardoso</p><p class="info">📞 3198-8823</p><p class="info">✉️ cotransp@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Subcoord. de Protocolo</h4><p class="names">Acácia Maria Rosa, Ana Maria Alves, Carlos Roberto, Eloiza Karoline</p><p class="info">📞 3198-8843</p><p class="info">✉️ protocolo@itps.se.gov.br</p></div>
+                <div class="contact-card"><h4>Gerência de Projetos e Convênios – GEPROCON</h4><p class="names">Ana Carolina Cardoso, Gleize Kelly Sobral Sousa</p><div class="info">📞 3198-8812</div><div class="info">✉️ geprocon@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Gerência de Informática – GEINFORM</h4><p class="names">Eduardo José, Glauber Andrade</p><div class="info">📞 3198-8830</div><div class="info">✉️ geinform@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Gerência de Contabilidade e Finanças – GECONF</h4><p class="names">Anny Karolinny, Gustavo Araújo, Irene Alves, Natali Leite</p><div class="info">📞 3198-8807</div><div class="info">✉️ geconf@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Gerência de R. Humanos – GERH</h4><p class="names">Cristina Batista, Gláucia Maria, Carlos André</p><div class="info">📞 3198-8809</div><div class="info">✉️ gerh@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Coord. de Administração de Pessoal – COAPE</h4><p class="names">Rerisson Andrade, Maria Angélica</p><div class="info">📞 3198-8810</div><div class="info">✉️ coape@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Gerência de Apoio Administrativo – GEAAD</h4><p class="names">Leonardo Santos, Maianne Mirelle, Rejane de Jesus, Zelia Amaro</p><div class="info">📞 3198-8845</div><div class="info">✉️ geaad@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Almoxarifado – GEAAD</h4><p class="names">José Augusto Goes</p><div class="info">📞 3198-8845</div><div class="info">✉️ geaad@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Coord. de Serviços Gerais – COSERGER</h4><p class="names">Anderson Breno, Lívia Felix, Kleverton Carlos, Maria Lúcia, Risoleta da Silva</p><div class="info">📞 3198-8820</div><div class="info">✉️ coseger@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Coord. de Transporte – COTRANSP</h4><p class="names">Elvis Cardoso</p><div class="info">📞 3198-8823</div><div class="info">✉️ cotransp@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Subcoord. de Protocolo</h4><p class="names">Acácia Maria Rosa, Ana Maria Alves, Carlos Roberto, Eloiza Karoline</p><div class="info">📞 3198-8843</div><div class="info">✉️ protocolo@itps.se.gov.br</div></div>
             </div>
 
             <h2 class="dept-title">Área Técnica</h2>
             <div class="contacts-grid">
-                <div class="contact-card"><h4>Diretora Técnica – DITEC</h4><p class="names">Lúcia Calumby</p><p class="info">📞 3198-8803</p><p class="info">✉️ ditec@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Secretária da DITEC</h4><p class="names">Belisdete Barbosa</p><p class="info">📞 3198-8806</p><p class="info">✉️ ditec@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Gerência de Atividades Técnicas – GEATEC</h4><p class="names">Ana Virgínia Dantas</p><p class="info">📞 3198-8813</p><p class="info">✉️ geatec@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Assessoria Geral da Qualidade – AGEQUALI</h4><p class="names">Tâmara Karoline</p><p class="info">📞 3198-8826</p><p class="info">✉️ agequali@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Centro de Memória – CMCTS</h4><p class="names">Luziane Cavalcante, Rosemary Menezes</p><p class="info">📞 3198-8824</p><p class="info">✉️ cmcts@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>AUDITÓRIO</h4><p class="names">GERH</p><p class="info">📞 3198-8809</p><p class="info">✉️ gerh@itps.se.gov.br</p></div>
+                <div class="contact-card"><h4>Diretora Técnica – DITEC</h4><p class="names">Lúcia Calumby</p><div class="info">📞 3198-8803</div><div class="info">✉️ ditec@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Secretária da DITEC</h4><p class="names">Belisdete Barbosa</p><div class="info">📞 3198-8806</div><div class="info">✉️ ditec@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Gerência de Atividades Técnicas – GEATEC</h4><p class="names">Ana Virgínia Dantas</p><div class="info">📞 3198-8813</div><div class="info">✉️ geatec@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Assessoria Geral da Qualidade – AGEQUALI</h4><p class="names">Tâmara Karoline</p><div class="info">📞 3198-8826</div><div class="info">✉️ agequali@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Centro de Memória – CMCTS</h4><p class="names">Luziane Cavalcante, Rosemary Menezes</p><div class="info">📞 3198-8824</div><div class="info">✉️ cmcts@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>AUDITÓRIO</h4><p class="names">GERH</p><div class="info">📞 3198-8809</div><div class="info">✉️ gerh@itps.se.gov.br</div></div>
             </div>
 
             <h2 class="dept-title">Laboratórios</h2>
             <div class="contacts-grid">
-                <div class="contact-card"><h4>Lab. de Ensaios Inorgânicos – LEI</h4><p class="names">Carolina, Débora, Priscila Dayane, Sérgio Luiz</p><p class="info">📞 3198-8814</p><p class="info">✉️ lab.inorganica@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Lab. de Microbiologia – LMICRO</h4><p class="names">Douglas, Ingrid, Michelle, Milena, Rejane, Sérgio Lima</p><p class="info">📞 3198-8815</p><p class="info">✉️ lab.microbiologia@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Lab. de Química Orgânica – LABORG</h4><p class="names">Brenda Santos</p><p class="info">📞 3198-8818</p><p class="info">✉️ lab.organica@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Lab. De Química de Água – LQA</h4><p class="names">Cláudia, Cleuber, Carina, Carlos, Ébano, Mateus, Renata</p><p class="info">📞 3198-8816</p><p class="info">✉️ lab.agua@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Lab. de Bromatologia – LBROMO</h4><p class="names">Genivaldo, Josefa, Karina, Maria Conceição, Suzana, Danielle</p><p class="info">📞 3198-8817</p><p class="info">✉️ lab.bromatologia@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Lab. de Solos e Química Agrícola – LSOL</h4><p class="names">Anairam, Anderson, Edjane, Evanilson, Marluce, Sandra, Thomas</p><p class="info">📞 3198-8819</p><p class="info">✉️ lab.solos@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Serv. de Prep. de Amostras – SPASOL</h4><p class="names">Genivaldo de Oliveira, Guilherme Santana</p><p class="info">📞 3198-8825</p><p class="info">✉️ preparacao@itps.se.gov.br</p></div>
+                <div class="contact-card"><h4>Lab. de Ensaios Inorgânicos – LEI</h4><p class="names">Carolina, Débora, Priscila Dayane, Sérgio Luiz</p><div class="info">📞 3198-8814</div><div class="info">✉️ lab.inorganica@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Lab. de Microbiologia – LMICRO</h4><p class="names">Douglas, Ingrid, Michelle, Milena, Rejane, Sérgio Lima</p><div class="info">📞 3198-8815</div><div class="info">✉️ lab.microbiologia@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Lab. de Química Orgânica – LABORG</h4><p class="names">Brenda Santos</p><div class="info">📞 3198-8818</div><div class="info">✉️ lab.organica@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Lab. De Química de Água – LQA</h4><p class="names">Cláudia, Cleuber, Carina, Carlos, Ébano, Mateus, Renata</p><div class="info">📞 3198-8816</div><div class="info">✉️ lab.agua@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Lab. de Bromatologia – LBROMO</h4><p class="names">Genivaldo, Josefa, Karina, Maria Conceição, Suzana, Danielle</p><div class="info">📞 3198-8817</div><div class="info">✉️ lab.bromatologia@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Lab. de Solos e Química Agrícola – LSOL</h4><p class="names">Anairam, Anderson, Edjane, Evanilson, Marluce, Sandra, Thomas</p><div class="info">📞 3198-8819</div><div class="info">✉️ lab.solos@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Serv. de Prep. de Amostras – SPASOL</h4><p class="names">Genivaldo de Oliveira, Guilherme Santana</p><div class="info">📞 3198-8825</div><div class="info">✉️ preparacao@itps.se.gov.br</div></div>
             </div>
 
             <h2 class="dept-title">Metrologia</h2>
             <div class="contacts-grid">
-                <div class="contact-card"><h4>Gerência Executiva de Metrologia – GEREMETRO</h4><p class="names">Maria Jucileide Santos Ferreira</p><p class="info">📞 3198-8833</p><p class="info">✉️ geremetro@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Secretária GEREMETRO</h4><p class="names">Ana Inês Moraes</p><p class="info">📞 3198-8832</p><p class="info">✉️ geremetro@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Gerência de Metrologia – GEMETRO</h4><p class="names">Elba Cristiane</p><p class="info">📞 3198-8837</p><p class="info">✉️ gemetro@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>ARRECADAÇÃO</h4><p class="names">Carlos Alberto, Tânia Cristina, Izaura Augusta</p><p class="info">📞 3198-8844</p><p class="info">✉️ arrecadacao@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Lab. de Produtos Pré Medidos (COPREM)</h4><p class="names">Abigail Vieira, Anselmo, Cristiane, Eleilde, Maria Marta</p><p class="info">📞 3198-8831</p><p class="info">✉️ coprem@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Coord. de Metrologia Legal – COMEL</h4><p class="names">Wando Ribeiro</p><p class="info">📞 3198-8834</p><p class="info">✉️ comel@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Gerente de Qualidade e Produtos Certificados – GEQPROC</h4><p class="names">Marleide Batista</p><p class="info">📞 3198-8829</p><p class="info">✉️ geqproc@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Coord. Produtos Industrializados</h4><p class="names">Mayra Oliveira Nunes</p><p class="info">📞 3198-8835</p><p class="info">✉️ cpi@itps.se.gov.br</p></div>
-                <div class="contact-card"><h4>Sub-coord. Produtos Reg. (Cronotacógrafo)</h4><p class="names">Thaíse Michelle, Maria Jucileide</p><p class="info">📞 3198-8839</p></div>
-                <div class="contact-card"><h4>Sala dos Agentes Fiscais/ Auxiliares</h4><p class="names">Equipe de Agentes Fiscais e Motoristas-Auxiliares</p><p class="info">📞 3198-8838</p></div>
-                <div class="contact-card"><h4>Ouvidoria</h4><p class="names">Deborah Sena</p><p class="info">📞 3198-8822</p><p class="info">✉️ ouvidoria@itps.se.gov.br</p></div>
+                <div class="contact-card"><h4>Gerência Executiva de Metrologia – GEREMETRO</h4><p class="names">Maria Jucileide Santos Ferreira</p><div class="info">📞 3198-8833</div><div class="info">✉️ geremetro@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Secretária GEREMETRO</h4><p class="names">Ana Inês Moraes</p><div class="info">📞 3198-8832</div><div class="info">✉️ geremetro@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Gerência de Metrologia – GEMETRO</h4><p class="names">Elba Cristiane</p><div class="info">📞 3198-8837</div><div class="info">✉️ gemetro@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>ARRECADAÇÃO</h4><p class="names">Carlos Alberto, Tânia Cristina, Izaura Augusta</p><div class="info">📞 3198-8844</div><div class="info">✉️ arrecadacao@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Lab. de Produtos Pré Medidos (COPREM)</h4><p class="names">Abigail Vieira, Anselmo, Cristiane, Eleilde, Maria Marta</p><div class="info">📞 3198-8831</div><div class="info">✉️ coprem@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Coord. de Metrologia Legal – COMEL</h4><p class="names">Wando Ribeiro</p><div class="info">📞 3198-8834</div><div class="info">✉️ comel@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Gerente de Qualidade e Produtos Certificados – GEQPROC</h4><p class="names">Marleide Batista</p><div class="info">📞 3198-8829</div><div class="info">✉️ geqproc@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Coord. Produtos Industrializados</h4><p class="names">Mayra Oliveira Nunes</p><div class="info">📞 3198-8835</div><div class="info">✉️ cpi@itps.se.gov.br</div></div>
+                <div class="contact-card"><h4>Sub-coord. Produtos Reg. (Cronotacógrafo)</h4><p class="names">Thaíse Michelle, Maria Jucileide</p><div class="info">📞 3198-8839</div></div>
+                <div class="contact-card"><h4>Sala dos Agentes Fiscais/ Auxiliares</h4><p class="names">Equipe de Agentes Fiscais e Motoristas-Auxiliares</p><div class="info">📞 3198-8838</div></div>
+                <div class="contact-card"><h4>Ouvidoria</h4><p class="names">Deborah Sena</p><div class="info">📞 3198-8822</div><div class="info">✉️ ouvidoria@itps.se.gov.br</div></div>
             </div>
 
             <h2 class="dept-title">Guaritas</h2>
             <div class="contacts-grid">
-                <div class="contact-card"><h4>Guarita / Campo do Brito</h4><p class="names">Maria Silvânia, Vanúzia Batista</p><p class="info">📞 3198-8841</p></div>
-                <div class="contact-card"><h4>Guarita / Vila Cristina</h4><p class="names">Anderson dos Santos, Laercio, Raul, Viviane</p><p class="info">📞 3198-8842</p></div>
-                <div class="contact-card"><h4>Manutenção</h4><p class="names">Eurico Vieira</p><p class="info">📞 3198-8836</p></div>
+                <div class="contact-card"><h4>Guarita / Campo do Brito</h4><p class="names">Maria Silvânia, Vanúzia Batista</p><div class="info">📞 3198-8841</div></div>
+                <div class="contact-card"><h4>Guarita / Vila Cristina</h4><p class="names">Anderson dos Santos, Laercio, Raul, Viviane</p><div class="info">📞 3198-8842</div></div>
+                <div class="contact-card"><h4>Manutenção</h4><p class="names">Eurico Vieira</p><div class="info">📞 3198-8836</div></div>
             </div>
-
         </div>
+
     </div>
 
+    <footer class="site-footer">
+        <p>Instituto Tecnológico e de Pesquisas do Estado de Sergipe - ITPS &copy; <span id="current-year"></span></p>
+    </footer>
+
+    <script src="script.js?v=3.0"></script>
     <script>
         document.getElementById('searchInput').addEventListener('keyup', function() {
             let filter = this.value.toLowerCase();

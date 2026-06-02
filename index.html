@@ -5,9 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal ITPS - Sergipe</title>
     <link rel="icon" type="image/png" href="images/Itpss.png">
-    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=4.0">
 </head>
 <body>
+    <!-- Acessibilidade VLibras -->
     <div vw class="enabled" style="z-index: 999999 !important;">
         <div vw-access-button class="active"></div>
         <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
@@ -19,74 +24,201 @@
         });
     </script>
 
+    <!-- Header Principal -->
     <header>
-        <div class="logo-container">
-            <img src="images/Itps.png" alt="Instituto Tecnológico e de Pesquisas do Estado de Sergipe">
+        <div class="header-inner">
+            <div class="logo-container">
+                <img src="images/Itps.png" alt="Instituto Tecnológico e de Pesquisas do Estado de Sergipe">
+            </div>
+            <div style="display: flex; align-items: center; gap: 24px;">
+                <div id="clima-widget" class="clima-widget" title="Clima em Aracaju/SE">
+                    <span id="clima-icon" class="clima-icon">☀️</span>
+                    <span id="clima-temp" class="clima-temp">--°C</span>
+                    <span id="clima-desc" class="clima-desc">Aracaju</span>
+                </div>
+                
+                <nav class="main-nav">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="contatos.html">Contatos e Ramais</a>
+                </nav>
+            </div>
         </div>
     </header>
 
-    <div style="background-color: white; padding: 12px 20px; border-bottom: 1px solid #ddd; margin-bottom: 30px;">
-        <div style="max-width: 1600px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: center;">
-            
-            <a href="contatos.html" style="color: #333; text-decoration: none; font-weight: bold; font-size: 16px; transition: color 0.2s;" onmouseover="this.style.color='#009639'" onmouseout="this.style.color='#333'">
-                Contatos
-            </a>
-            
-        </div>
-    </div>
-    <div class="main-container" style="display: flex; gap: 30px; align-items: flex-start; max-width: 1600px; width: 95%; margin: 40px auto;">
+    <div class="page-container">
         
-        <aside class="sidebar" style="width: 320px; min-width: 320px;">
-            <div class="notepad-header" style="background-color: #009639; color: white;">
-                <h3 style="color: white;">📰 Radar Diário Oficial</h3>
-            </div>
-            <div class="notepad-content" style="padding: 15px;">
-                <ul id="diario-results" class="results-list" style="max-height: 700px; overflow-y: auto;">
-                    <li><div class="loader"></div> Consultando IOSE...</li>
-                </ul>
-            </div>
-        </aside>
-
-        <main class="content-area" style="flex: 1; min-width: 0;">
-            <section style="background: white; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 25px; overflow: hidden; box-shadow: 2px 2px 5px rgba(0,0,0,0.05);">
-                <div style="background-color: #00a0e1; color: white; padding: 12px 15px;">
-                    <h3 style="margin: 0; font-size: 16px;">📰 Últimas Notícias do ITPS</h3>
+        <!-- Destaques (Carrossel) -->
+        <section class="hero-section animate-in">
+            <div class="section-label">Notícias do ITPS</div>
+            <div class="carousel-wrapper">
+                <div id="carrossel-esteira" class="carousel-track">
+                    <div style="padding: 40px; color: var(--text-muted); width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                        <div class="loader"></div> Carregando notícias do portal...
+                    </div>
                 </div>
                 
-                <div style="position: relative; width: 100%; height: 350px; background: #00285f; overflow: hidden;">
-                    <div id="carrossel-esteira" style="display: flex; height: 100%; width: 100%; transition: transform 0.6s ease-in-out;">
-                        <div style="padding: 20px; color: white; width: 100%; text-align: center; margin-top: 50px;">
-                            <div class="loader"></div> Carregando portal...
+                <button id="btn-prev-slide" class="carousel-btn prev">&#10094;</button>
+                <button id="btn-next-slide" class="carousel-btn next">&#10095;</button>
+                <div id="carrossel-dots" class="carousel-dots"></div>
+            </div>
+        </section>
+
+        <!-- Acesso Rápido - Movido para o topo do conteúdo -->
+        <section class="quick-access-section animate-in animate-delay-1">
+            <div class="section-label">Sistemas e Acesso Rápido</div>
+            <div class="quick-access-grid">
+                <a href="http://expresso.se.gov.br/" target="_blank" class="btn-card">
+                    <img src="images/Expresso.png" alt="Expresso">
+                    <span class="card-label">Expresso</span>
+                </a>
+                <a href="https://igesp.sefaz.se.gov.br/" target="_blank" class="btn-card">
+                    <img src="images/i-gesp.png" alt="i-gesp">
+                    <span class="card-label">i-gesp</span>
+                </a>
+                <a href="https://seisergipe.se.gov.br/" target="_blank" class="btn-card">
+                    <img src="images/sei.png" alt="SEI Sergipe">
+                    <span class="card-label">SEI Sergipe</span>
+                </a>
+                <a href="https://edoc.se.gov.br/docflow/xhtml/docflow/geral/login.jsf" target="_blank" class="btn-card">
+                    <img src="images/E-doc Sergipe.png" alt="e-DOC Sergipe">
+                    <span class="card-label">e-DOC Sergipe</span>
+                </a>
+                <a href="https://portal.licitanet.com.br/login" target="_blank" class="btn-card">
+                    <img src="images/Licitanet.png" alt="Licitanet">
+                    <span class="card-label">Licitanet</span>
+                </a>
+                <a href="https://www.comprasnet.gov.br/seguro/loginPortal.asp" target="_blank" class="btn-card">
+                    <img src="images/logo-compras-gov-br.png" alt="Compras Gov">
+                    <span class="card-label">Compras.gov.br</span>
+                </a>
+                <!-- Sistemas Internos ITPS -->
+                <a href="contratos/" target="_blank" class="btn-card" style="border-color: rgba(16, 185, 129, 0.3);">
+                    <img src="images/contratos.png" alt="Gestão de Contratos">
+                    <span class="card-label" style="color: var(--itps-green);">Contratos</span>
+                </a>
+                <a href="folha/" target="_blank" class="btn-card" style="border-color: rgba(59, 130, 246, 0.3);">
+                    <img src="images/folha.png" alt="Folha de Pagamento">
+                    <span class="card-label" style="color: var(--itps-blue);">Folha (RH)</span>
+                </a>
+                <a href="pca/" target="_blank" class="btn-card" style="border-color: rgba(245, 158, 11, 0.3);">
+                    <img src="images/pca.png" alt="PCA">
+                    <span class="card-label" style="color: var(--itps-yellow);">PCA</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Grid de Conteúdo -->
+        <section class="content-grid animate-in animate-delay-2">
+            
+            <!-- Radar IOSE -->
+            <div class="glass-panel">
+                <div class="panel-header green">
+                    <span class="panel-icon">📰</span> Radar Diário Oficial (IOSE)
+                </div>
+                <div class="panel-body">
+                    <ul id="diario-results" class="results-list">
+                        <li><div class="loader"></div> Consultando publicações no IOSE...</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Aniversariantes e Mural de Avisos -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+                
+                <!-- Aniversariantes do Mês -->
+                <div class="glass-panel">
+                    <div class="panel-header blue">
+                        <span class="panel-icon">🎂</span> Aniversariantes do Mês
+                    </div>
+                    <div class="panel-body">
+                        <div style="color: var(--text-muted); font-size: 13px; text-align: center; padding: 20px;">
+                            <em>(Integração com aniversariantes em desenvolvimento)</em>
                         </div>
                     </div>
-                    
-                    <button id="btn-prev-slide" style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: white; border: none; font-size: 20px; cursor: pointer; z-index: 20; padding: 10px 15px; border-radius: 5px; display: none;">&#10094;</button>
-                    <button id="btn-next-slide" style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: white; border: none; font-size: 20px; cursor: pointer; z-index: 20; padding: 10px 15px; border-radius: 5px; display: none;">&#10095;</button>
-
-                    <div id="carrossel-dots" style="position: absolute; bottom: 15px; left: 20px; display: flex; gap: 8px; z-index: 10;"></div>
                 </div>
-            </section>
-        </main>
 
-        <aside class="sidebar right-sidebar" style="width: 280px; min-width: 280px; border-radius: 8px; overflow: hidden; background: white; border: 1px solid #ddd; box-shadow: 2px 2px 5px rgba(0,0,0,0.05);">
-            <div style="background-color: #f4f4f4; padding: 12px; text-align: center; border-bottom: 1px solid #ddd;">
-                <h3 style="margin: 0; font-size: 14px; color: #333;">🔗 Acesso Rápido</h3>
-            </div>
-            <div style="padding: 15px 20px; display: flex; flex-direction: column; gap: 15px;">
-                <a href="http://expresso.se.gov.br/" target="_blank" class="btn-card" style="height: 80px; padding: 5px;"><img src="images/Expresso.png" alt="Expresso" style="max-height: 65px; max-width: 90%; object-fit: contain;"></a>
-                <a href="https://igesp.sefaz.se.gov.br/" target="_blank" class="btn-card" style="height: 80px; padding: 5px;"><img src="images/i-gesp.png" alt="i-gesp" style="max-height: 65px; max-width: 90%; object-fit: contain;"></a>
-                <a href="https://seisergipe.se.gov.br/" target="_blank" class="btn-card" style="height: 80px; padding: 5px;"><img src="images/sei.png" alt="SEI Sergipe" style="max-height: 65px; max-width: 90%; object-fit: contain;"></a>
-                <a href="https://edoc.se.gov.br/docflow/xhtml/docflow/geral/login.jsf" target="_blank" class="btn-card" style="height: 80px; padding: 5px;"><img src="images/E-doc Sergipe.png" alt="e-DOC Sergipe" style="max-height: 65px; max-width: 90%; object-fit: contain;"></a>
-                <a href="https://portal.licitanet.com.br/login" target="_blank" class="btn-card" style="height: 80px; padding: 5px;"><img src="images/Licitanet.png" alt="Licitanet" style="max-height: 65px; max-width: 90%; object-fit: contain;"></a>
-                
-                <a href="https://www.comprasnet.gov.br/seguro/loginPortal.asp" target="_blank" class="btn-card" style="height: 80px; padding: 5px;"><img src="images/logo-compras-gov-br.png" alt="Compras Gov" style="max-height: 65px; max-width: 90%; object-fit: contain;"></a>
-                <a href="contratos/" target="_blank" class="btn-card" style="height: 80px; padding: 5px;"><img src="images/contratos.png" alt="Gestão de Contratos" style="max-height: 65px; max-width: 90%; object-fit: contain;"></a>
-                <a href="folha/" target="_blank" class="btn-card" style="height: 80px; padding: 5px;"><img src="images/folha.png" alt="Folha de Pagamento" style="max-height: 65px; max-width: 90%; object-fit: contain;"></a>
-                <a href="pca/" target="_blank" class="btn-card" style="height: 80px; padding: 5px;"><img src="images/pca.png" alt="Plano de Contratações Anual" style="max-height: 65px; max-width: 90%; object-fit: contain;"></a>
-            </div>
-        </aside>
+                <!-- Mural de Avisos Dinâmico -->
+                <div class="glass-panel" id="avisos-panel">
+                    <div class="panel-header yellow" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="panel-icon">📌</span> Mural de Avisos Internos
+                        </div>
+                        <button id="btn-admin-avisos" class="admin-gear-btn" title="Gerenciar Avisos">⚙️</button>
+                    </div>
+                    <div class="panel-body">
+                        <div id="avisos-container" class="avisos-container">
+                            <div style="padding: 20px; color: var(--text-muted); text-align: center;">
+                                <div class="loader"></div> Carregando avisos oficiais...
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
+            </div>
+
+        </section>
     </div>
-    <script src="script.js"></script>
+
+    <footer class="site-footer">
+        <p>Instituto Tecnológico e de Pesquisas do Estado de Sergipe - ITPS &copy; <span id="current-year"></span></p>
+    </footer>
+
+    <!-- Modal Administrativo Secreto (Mural de Avisos) -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>⚙️ Painel de Controle - Avisos</h3>
+                <span class="close-btn" id="close-admin-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Fase 1: Digitar Código -->
+                <div id="auth-phase">
+                    <p style="margin-bottom: 16px; color: var(--text-secondary); font-size: 14px;">Digite o código de acesso da TI/RH para gerenciar os avisos:</p>
+                    <input type="password" id="admin-password" placeholder="Código de Acesso" class="modal-input">
+                    <button id="btn-validate-code" class="modal-btn primary">Validar Código</button>
+                    <div id="auth-error" class="error-text" style="display: none;">Código incorreto! Tente novamente.</div>
+                </div>
+
+                <!-- Fase 2: CRUD de Avisos -->
+                <div id="crud-phase" style="display: none;">
+                    <div style="margin-bottom: 24px;">
+                        <h4 style="margin-bottom: 12px; font-size: 14px; color: var(--text-primary);">Criar Novo Aviso</h4>
+                        <input type="text" id="aviso-titulo" placeholder="Título do Aviso (ex: Manutenção)" class="modal-input">
+                        <textarea id="aviso-conteudo" placeholder="Conteúdo do aviso detalhado..." class="modal-input" style="height: 80px; resize: none; font-family: inherit; padding: 12px;"></textarea>
+                        <select id="aviso-prioridade" class="modal-input" style="height: 48px; padding: 0 12px;">
+                            <option value="geral">🟢 Geral (Verde)</option>
+                            <option value="informativo">🔵 Informativo (Azul)</option>
+                            <option value="urgente">🔴 Crítico/Urgente (Vermelho)</option>
+                        </select>
+                        <button id="btn-save-aviso" class="modal-btn primary">Publicar Aviso</button>
+                    </div>
+
+                    <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 20px 0;">
+
+                    <h4 style="margin-bottom: 12px; font-size: 14px; color: var(--text-primary);">Avisos Ativos</h4>
+                    <div id="admin-avisos-list" class="admin-avisos-list">
+                        <!-- Lista de avisos com botão excluir -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação Customizado -->
+    <div id="confirm-modal" class="modal" style="z-index: 10001;">
+        <div class="modal-content glass-panel" style="max-width: 380px;">
+            <div class="modal-body" style="padding: 24px; text-align: center;">
+                <div style="font-size: 32px; margin-bottom: 16px;">⚠️</div>
+                <h4 style="margin-bottom: 12px; font-size: 16px; color: var(--text-primary);">Remover Aviso</h4>
+                <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 24px; line-height: 1.5;">Tem certeza que deseja remover este aviso? Esta ação não pode ser desfeita.</p>
+                <div style="display: flex; gap: 12px;">
+                    <button id="btn-confirm-cancel" class="modal-btn" style="background: var(--bg-body); color: var(--text-primary); border: 1px solid var(--glass-border); flex: 1;">Cancelar</button>
+                    <button id="btn-confirm-ok" class="modal-btn" style="background: var(--itps-red); color: #ffffff; flex: 1;">Sim, Remover</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=4.1"></script>
 </body>
 </html>
