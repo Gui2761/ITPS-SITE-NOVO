@@ -1,6 +1,6 @@
-const MEU_BACKEND_URL = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || !window.location.hostname 
-    ? "http://localhost:8000" 
-    : "http://172.23.6.112:8000";
+const MEU_BACKEND_URL = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || !window.location.hostname
+    ? "http://localhost:8000"
+    : "http://172.23.6.109:8000";
 
 window.onload = () => {
     carregarNoticiasITPS();

@@ -8415,7 +8415,7 @@ _.y=g
 _.as=_.Q=_.z=null
 _.at=!1
 _.ax="list"
-_.ay=2026
+_.ay=2027
 _.ch=null
 _.CW=!1
 _.cx=null
@@ -47080,19 +47080,18 @@ a5=B.d.j(m.Q)
 a5=A.hT(a5,".",",")
 a6=B.d.j(m.as)
 e=A.k(e)+";"+d+";"+c+";"+b+";"+a+";"+a0+";"+a1+';"'+a2+'";'+a3+";"+a4+";"+a5+";"+A.hT(a6,".",",")+"\n"
-f.a+=e}l=A.a57(A.k(A.aF2().a.h(0,"USERPROFILE"))+"\\Downloads")
+f.a+=e}
+try{
+  window.__pcaFlutterSnack=function(ctx,msg,success){
+    ctx.f.d_(A.cS(null,null,null,success?B.a1:B.M,B.a8,B.B,null,A.R(msg,null,null,null,null,A.Y().$1$fontWeight(B.W),null,null,null),null,B.ae,null,null,null,null,null,null,null,new A.aL(A.ae(12),B.l),null,null));
+  };
+  window.__pcaShowExportModal(o.x,o.ay,o.c,t.q);
+}catch(modalErr){
+  console.error("Export modal error:",modalErr);
+}
 s=8
-return A.F(l.a0d(),$async$r7)
-case 8:s=!b0?6:7
-break
-case 6:s=9
-return A.F(l.Lq(!0),$async$r7)
-case 9:case 7:k=A.aDy(l.a+"\\pca_export_"+o.ay+".csv")
-i=n.a
-s=10
-return A.F(k.a4f(i.charCodeAt(0)==0?i:i),$async$r7)
-case 10:i=o.c
-if(i!=null)i.Z(t.q).f.d_(A.cS(null,null,null,B.a1,B.a8,B.B,null,A.R("Planilha exportada com sucesso em: "+k.a,null,null,null,null,A.Y().$1$fontWeight(B.W),null,null,null),null,B.ae,null,null,null,null,null,null,null,new A.aL(A.ae(12),B.l),null,null))
+case 8:s=9
+case 9:case 7:case 10:void(0)
 q=1
 s=5
 break
@@ -47143,13 +47142,16 @@ a2=k.f
 a3=k.x.length>30?B.c.U(k.x,0,27)+"...":k.x
 a3=A.k(a)+" | "+a0+" | "+a1+" | "+a2+" | "+a3+" | "+A.k(k.z)+" | R$ "+B.d.ad(k.Q,2)+" | R$ "+B.d.ad(k.as,2)+"\n"
 b.a+=a3}n.a+="\n========================================================================\n"
-j=A.a57(A.k(A.aF2().a.h(0,"USERPROFILE"))+"\\Downloads")
-i=A.aDy(j.a+"\\relatorio_pca_"+o.ay+".txt")
-g=n.a
+try{
+  window.__pcaFlutterSnack=function(ctx,msg,success){
+    ctx.f.d_(A.cS(null,null,null,success?B.a1:B.M,B.a8,B.B,null,A.R(msg,null,null,null,null,A.Y().$1$fontWeight(B.W),null,null,null),null,B.ae,null,null,null,null,null,null,null,new A.aL(A.ae(12),B.l),null,null));
+  };
+  window.__pcaShowExportModal(o.x,o.ay,o.c,t.q);
+}catch(modalErr){
+  console.error("Export modal error:",modalErr);
+}
 s=6
-return A.F(i.a4f(g.charCodeAt(0)==0?g:g),$async$zG)
-case 6:g=o.c
-if(g!=null)g.Z(t.q).f.d_(A.cS(null,null,null,B.a1,B.a8,B.B,null,A.R("Relat\xf3rio exportado com sucesso em: "+i.a,null,null,null,null,A.Y().$1$fontWeight(B.W),null,null,null),null,B.ae,null,null,null,null,null,null,null,new A.aL(A.ae(12),B.l),null,null))
+case 6:void(0)
 q=1
 s=5
 break
@@ -47248,7 +47250,7 @@ if(p!=null)p.Z(t.q).f.d_(A.cS(null,null,null,B.M,B.a8,B.B,null,A.R("Erro ao fina
 return A.M($async$v6,r)},
 abD(a){var s,r=null,q=a.d,p=q!==B.f4,o=!p||a.e,n=t.p,m=A.ba(A.b([A.R("Gerenciamento do PCA",r,r,r,r,A.cY().$4$color$fontSize$fontWeight$letterSpacing(B.e,32,B.c7,-0.5),r,r,r),B.eW,A.R("Controle completo de compras, insumos e planejamentos para o ano de 2027",r,r,r,r,A.Y().$2$color$fontSize(B.ak,14),r,r,r)],n),B.L,B.m,B.o,0,B.t),l=A.b([],n)
 q=q!==B.f3
-if(q&&!a.e&&p)B.b.T(l,A.b([A.MZ(B.K1,B.Zq,new A.aqQ(this,a),A.fy(r,r,A.J(31,B.a1.m()>>>16&255,B.a1.m()>>>8&255,B.a1.m()&255),r,r,r,0,r,r,B.hU,r,r,B.dI,r,new A.aL(A.ae(12),B.l),B.DN,r,r,r,r)),B.bh],n))
+if(q&&!a.e&&p && (!window.pcaGlobalLock || window.pcaUserRole==='admin'))B.b.T(l,A.b([A.MZ(B.K1,B.Zq,new A.aqQ(this,a),A.fy(r,r,A.J(31,B.a1.m()>>>16&255,B.a1.m()>>>8&255,B.a1.m()&255),r,r,r,0,r,r,B.hU,r,r,B.dI,r,new A.aL(A.ae(12),B.l),B.DN,r,r,r,r)),B.bh],n))
 else if(q&&a.e){q=A.J(31,B.bQ.m()>>>16&255,B.bQ.m()>>>8&255,B.bQ.m()&255)
 p=A.ae(12)
 s=A.dB(B.fs,1)
@@ -47291,9 +47293,11 @@ p.push(l.Ri("Categoria",l.dx,new A.arj(l),o))
 p.push(B.bh)
 p.push(A.ey(k,k,B.qi,k,k,l.gakN(),k,A.jq(k,B.I,k,k,k,k,k,k,k,k,k,k,k,B.cp,new A.aL(A.ae(12),B.l),k,k,k),k))
 p.push(B.bh)
+if(window.pcaUserRole==="admin"){
 p.push(A.ey(k,k,B.JF,k,k,l.gaeL(),k,A.jq(k,B.I,k,k,k,k,k,k,k,k,k,k,k,B.cp,new A.aL(A.ae(12),B.l),k,k,k),"Exportar Excel (CSV)"))
 p.push(B.bh)
 p.push(A.ey(k,k,B.JW,k,k,l.gaeM(),k,A.jq(k,B.I,k,k,k,k,k,k,k,k,k,k,k,B.cp,new A.aL(A.ae(12),B.l),k,k,k),"Exportar Relat\xf3rio Texto"))
+}
 p=A.bx(p,B.x,B.m,B.o,0,k)
 if(l.at)o=B.el
 else o=l.x.length===0?A.dj(A.R("Nenhum item cadastrado.",k,k,k,k,A.Y().$2$color$fontSize(B.R,16),k,k,k),k,k):A.aa2(new A.ark(l,a,j))
@@ -47635,7 +47639,7 @@ if(p==null)p="Inser\xe7\xe3o Direta"
 o=$.ad()
 n.r=new A.dn(new A.bV(p,B.bb,B.aq),o)
 p=q?m:r.at
-n.as=p==null?2026:p
+n.as=p==null?2027:p
 s=s.d
 if(s==null)s=q?m:r.d
 if(s==null)s="GEAAD / Insumos Gerais"
